@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analizador de Logs - Windows y Linux</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Select2 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="main-container">
+        <header class="main-header">
+        <!-- Izquierda: Título + Selector -->
+        <div class="header-left">
+            <h1>🔍 LogWatch AI</h1>
+
+            <div class="os-selector">
+                <button id="windowsBtn" class="os-btn active">
+                    Windows <span id="windowsBadge" class="badge"></span>
+                </button>
+                <button id="linuxBtn" class="os-btn">
+                    Linux <span id="linuxBadge" class="badge"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Derecha: Botones y filtros -->
+        <div class="header-right">
+            <a href="/ver_historial" class="btn-graficas-exclusivas">
+                <span class="icon">📜</span>
+                <span class="text">Ver Historial</span>
+            </a>
+
+            <div id="headerBibliotecaLinux" class="filtro-group">
+                <button id="btnBibliotecaLinux">📚 Biblioteca Linux</button>
+            </div>
+
+            <div id="headerFiltroGroup" class="filtro-group">
+                <label for="eventSelect">Biblioteca de información:</label>
+                <select id="eventSelect" style="width: 400px;"></select>
+                <button id="btnConsultar">Consultar</button>
+            </div>
+
+            <a href="/graficas" class="btn-graficas-exclusivas">
+                <span class="icon">📊</span>
+                <span class="text">Ver Gráficas</span>
+            </a>
+            <a href="/logout" class="btn-graficas-exclusivas" id="btnLogout">
+                <span class="icon">🚪</span>
+                <span class="text">Cerrar sesión</span>
+            </a>
+        </div>
+    </header>
+
+
+        <!-- Contenedor de gráficas (oculto inicialmente) -->
+        <div id="graphsContainer" class="graphs-container hidden">
+            <div class="grafico-container">
+                <h2>Distribución de Logs por Nivel de Riesgo</h2>
+                <canvas id="graficoPastel"></canvas>
+            </div>
+
+            <div class="grafico-container">
+                <h2>Logs por Equipo (Top 20)</h2>
+                <canvas id="graficoBarras"></canvas>
+            </div>
+        </div>
+        
+        <!-- Columna derecha - Filtros y Resultados -->
+        <div class="content-main">
+            <div class="filtros-container">
+                <div class="filtros">
+                    <div class="filtro-group">
+                        <label for="filtroEstado">Filtrar por Estado:</label>
+                        <select id="filtroEstado" class="filtro-select">
+                            <option value="todos">Todos</option>
+                            <option value="alto">Alto Riesgo</option>
+                            <option value="medio">Medio Riesgo</option>
+                            <option value="bajo">Bajo Riesgo</option>
+                            <option value="Sin anomalías">Sin anomalías</option>
+                            <option value="Anomalía detectada">Anomalía detectada</option>
+                        </select>
+                    </div>
+
+                    <div class="filtro-group">
+                        <label for="filtroEquipo">Filtrar por Equipo:</label>
+                        <input type="text" id="filtroEquipo" class="filtro-input" placeholder="Servidor1...">
+                    </div>
+
+                    <div class="filtro-group">
+                        <label for="filtroIP">Filtrar por IP:</label>
+                        <input type="text" id="filtroIP" class="filtro-input" placeholder="192.168.0.1">
+                    </div>
+
+                    <div class="filtro-group">
+                        <label for="filtroDescripcion">Filtrar por Descripción:</label>
+                        <input type="text" id="filtroDescripcion" class="filtro-input" placeholder="INFO">
+                    </div>
+                    
+                    <div class="filtro-group">
+                        <label for="filtroCodigo">Filtrar por Código:</label>
+                        <input type="text" id="filtroCodigo" class="filtro-input" placeholder="4625">
+                    </div>
+
+                    <button id="analizarBtn">Analizar Logs</button>
+                    <button id="limpiarFiltrosBtn" class="btn-limpiar">Limpiar Filtros</button>
+                </div>
+            </div>
+
+            <div id="resultados">
+                <div id="resultadosScroll"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="detalleModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Detalles del Evento</h2>
+
+            <!-- Contenedor con scroll -->
+            <div class="detalle-scroll">
+                <div id="modalContent"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Modal de Apariciones por Equipo -->
+    <div id="modalApariciones" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h2>👁️ Apariciones del Equipo</h2>
+        <div id="listaApariciones"></div>
+    </div>
+    </div>
+
+    <!-- Modal Detalle de Aparición -->
+    <div id="modalDetalleAparicion" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <h2>📄 Detalle de Aparición</h2>
+        <pre id="detalleTexto"></pre>
+    </div>
+    </div>
+
+    <!-- Modal Biblioteca Linux -->
+    <div id="bibliotecaLinuxModal" class="modal">
+    <div class="modal-content" style="max-width:720px">
+        <span class="close-modal" id="closeBibliotecaLinux">&times;</span>
+        <h2>📚 Biblioteca Linux</h2>
+
+        <div class="filtro-group">
+        <label for="priInput">Código PRI (0–191):</label>
+        <input type="number" id="priInput" class="filtro-input" min="0" max="191" placeholder="Ej: 85" />
+        <button id="btnCalcularPRI">Consultar</button>
+        <button id="btnInfoPRI" class="btn-info">Más Información</button>
+        </div>
+
+        <div id="resultadoPRI" style="display:none; margin-top: 12px;">
+        <div class="card">
+            <h3><i class="fa-solid fa-server"></i> Facility</h3>
+            <p><strong>Código:</strong> <span id="facilityCodigo"></span></p>
+            <p class="desc" id="facilityDesc"></p>
+        </div>
+        <div class="card">
+            <h3 id="severityTitle">Severity</h3>
+            <p><strong>Código:</strong> <span id="severityCodigo"></span></p>
+            <p class="desc" id="severityDesc"></p>
+        </div>
+        </div>
+    </div>
+    </div>
+
+
+    <!-- JS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+
+    <script src="/static/js/script.js"></script>
+    <script src="/static/js/script2.js"></script>
+</body>
+</html>

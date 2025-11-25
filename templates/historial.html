@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📜 Historial de Eventos Solucionados - LogWatch AI</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="historial-page">
+  <header class="main-header">
+    <h1>📜 Historial de Eventos Solucionados</h1>
+    <button class="btn-graficas-exclusivas" onclick="window.location.href='/'">
+      ⬅️ Volver al Dashboard
+    </button>
+  </header>
+
+  <div class="main-container">
+    <section id="historialContainer">
+      <h2>Eventos Solucionados</h2>
+
+      <!-- 🔍 Filtros dinámicos -->
+      <div class="filtro-bar">
+        <select id="filtroSistema">
+          <option value="todos">Todos los sistemas</option>
+          <option value="Windows">Windows</option>
+          <option value="Linux">Linux</option>
+        </select>
+        <input type="text" id="filtroEquipo" placeholder="Buscar equipo..." />
+        <input type="text" id="filtroCodigo" placeholder="Buscar código..." />
+        <input type="text" id="filtroDescripcion" placeholder="Buscar descripción..." />
+      </div>
+
+      <!-- Contenedor con scroll -->
+      <div id="historialScroll">
+        <div id="historialContenido"><p>Cargando historial...</p></div>
+      </div>
+
+      <!-- Paginación -->
+      <div id="paginacion" class="paginacion"></div>
+    </section>
+  </div>
+
+  <script>
+    let historialData = [];
+    let paginaActual = 1;
+    const porPagina = 10;
+
+    async function cargarHistorial() {
+      const contenedor = document.getElementById("historialContenido");
+      try {
+        const res = await fetch("/historial");
+        const data = await res.json();
+        historialData = data;
+        renderizarHistorial();
+      } catch (err) {
+        contenedor.innerHTML = `<p>Error cargando historial: ${err.message}</p>`;
+      }
+    }
+
+    function filtrarDatos() {
+      const sistema = document.getElementById("filtroSistema").value;
+      const eq = document.getElementById("filtroEquipo").value.toLowerCase();
+      const cod = document.getElementById("filtroCodigo").value.toLowerCase();
+      const desc = document.getElementById("filtroDescripcion").value.toLowerCase();
+
+      return historialData.filter(item => {
+        if (sistema !== "todos" && item.origen !== sistema) return false;
+        if (eq && !item.equipo.toLowerCase().includes(eq)) return false;
+        if (cod && !item.codigo.toString().includes(cod)) return false;
+        if (desc && !item.descripcion.toLowerCase().includes(desc)) return false;
+        return true;
+      });
+    }
+
+    function renderizarHistorial() {
+      const contenedor = document.getElementById("historialContenido");
+      const datosFiltrados = filtrarDatos();
+      const totalPaginas = Math.ceil(datosFiltrados.length / porPagina);
+      paginaActual = Math.min(paginaActual, totalPaginas || 1);
+
+      const inicio = (paginaActual - 1) * porPagina;
+      const visibles = datosFiltrados.slice(inicio, inicio + porPagina);
+
+      contenedor.innerHTML = "";
+      if (visibles.length === 0) {
+        contenedor.innerHTML = "<p>No hay registros con esos filtros.</p>";
+        document.getElementById("paginacion").innerHTML = "";
+        return;
+      }
+
+      visibles.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "historial-card";
+        card.innerHTML = `
+          <div class="historial-header">
+            <span class="historial-origen ${item.origen.toLowerCase()}">${item.origen}</span>
+            <span class="historial-fecha">${item.fecha || ""}</span>
+          </div>
+          <div><strong>Equipo:</strong> ${item.equipo || "—"}</div>
+          <div><strong>Código:</strong> ${item.codigo || "—"}</div>
+          <div><strong>Descripción:</strong> ${item.descripcion || "Sin descripción"}</div>
+        `;
+        contenedor.appendChild(card);
+      });
+
+      renderizarPaginacion(totalPaginas);
+    }
+
+    function renderizarPaginacion(total) {
+      const pagDiv = document.getElementById("paginacion");
+      pagDiv.innerHTML = "";
+
+      if (total <= 1) return;
+
+      const crearBoton = (num, texto = null, activo = false) => {
+        const btn = document.createElement("button");
+        btn.textContent = texto || num;
+        btn.className = activo ? "activo" : "";
+        btn.onclick = () => {
+          paginaActual = num;
+          renderizarHistorial();
+        };
+        return btn;
+      };
+
+      // Botón anterior
+      const prev = document.createElement("button");
+      prev.textContent = "«";
+      prev.disabled = paginaActual === 1;
+      prev.onclick = () => { paginaActual--; renderizarHistorial(); };
+      pagDiv.appendChild(prev);
+
+      // Rango dinámico
+      let inicio = Math.max(1, paginaActual - 2);
+      let fin = Math.min(total, inicio + 4);
+      if (fin - inicio < 4) inicio = Math.max(1, fin - 4);
+
+      if (inicio > 1) pagDiv.appendChild(crearBoton(1));
+      if (inicio > 2) pagDiv.append("…");
+
+      for (let i = inicio; i <= fin; i++) {
+        pagDiv.appendChild(crearBoton(i, i, i === paginaActual));
+      }
+
+      if (fin < total - 1) pagDiv.append("…");
+      if (fin < total) pagDiv.appendChild(crearBoton(total));
+
+      // Botón siguiente
+      const next = document.createElement("button");
+      next.textContent = "»";
+      next.disabled = paginaActual === total;
+      next.onclick = () => { paginaActual++; renderizarHistorial(); };
+      pagDiv.appendChild(next);
+    }
+
+    // Eventos dinámicos
+    ["filtroSistema", "filtroEquipo", "filtroCodigo", "filtroDescripcion"].forEach(id => {
+      document.addEventListener("input", e => {
+        if (e.target.id === id) {
+          paginaActual = 1;
+          renderizarHistorial();
+        }
+      });
+    });
+
+    // Cargar historial al iniciar
+    cargarHistorial();
+  </script>
+</body>
+</html>

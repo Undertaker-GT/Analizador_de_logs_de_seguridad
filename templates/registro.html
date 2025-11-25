@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogWatch AI - Registro</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <h1>LogWatch AI</h1>
+                <p>Crear Cuenta</p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ 'error' if category == 'error' else 'success' }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('registro') }}">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="p_nombre">Primer Nombre *</label>
+                        <input type="text" id="p_nombre" name="p_nombre" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="s_nombre">Segundo Nombre</label>
+                        <input type="text" id="s_nombre" name="s_nombre" class="form-control">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="p_apellido">Primer Apellido *</label>
+                        <input type="text" id="p_apellido" name="p_apellido" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="s_apellido">Segundo Apellido</label>
+                        <input type="text" id="s_apellido" name="s_apellido" class="form-control">
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" class="form-control" required 
+                           placeholder="ejemplo@correo.com">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="telefono">Teléfono <span class="optional">(Opcional)</span></label>
+                    <input type="text" id="telefono" name="telefono" class="form-control" 
+                           placeholder="Ej: 1234567890">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="contraseña">Contraseña *</label>
+                    <input type="password" id="contraseña" name="contraseña" class="form-control" required 
+                           placeholder="Mínimo 6 caracteres">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="confirmar_contraseña">Confirmar Contraseña *</label>
+                    <input type="password" id="confirmar_contraseña" name="confirmar_contraseña" class="form-control" required>
+                </div>
+
+                <button type="submit" class="btn-register">Registrarse</button>
+            </form>
+
+            <div class="login-links">
+                <p>¿Ya tienes cuenta? <a href="{{ url_for('login') }}">Inicia sesión aquí</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

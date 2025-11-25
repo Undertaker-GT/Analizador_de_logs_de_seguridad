@@ -1,0 +1,1654 @@
+:root {
+    --university-primary: #003366;
+    --university-secondary: #E74C3C;
+    --university-accent: #3498DB;
+
+    --primary-color: var(--university-primary);
+    --primary-hover: #002244;
+    --secondary-color: var(--university-secondary);
+    --accent-color: var(--university-accent);
+    --background-color: #f5f7fa;
+    --card-color: #ffffff;
+    --text-color: #2c3e50;
+    --text-light: #7f8c8d;
+    --success-color: #27ae60;
+    --warning-color: #f39c12;
+    --error-color: var(--secondary-color);
+    --info-color: var(--accent-color);
+    --border-radius: 8px;
+    --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --transition: all 0.3s ease;
+}
+
+/* =============================== */
+/* Base */
+/* =============================== */
+body {
+    font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    padding-top: 90px;
+}
+
+
+.main-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* =============================== */
+/* Header */
+/* =============================== */
+.main-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    color: white;
+    padding: 1.2rem;
+    border-radius: 0; /* recto en los bordes superiores */
+    margin-bottom: 2rem;
+    box-shadow: var(--box-shadow);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    position: fixed;   /* 👈 se queda fijo */
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;     /* por encima del contenido */
+}
+
+
+.main-header h1 {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Selector de OS */
+.os-selector {
+    display: flex;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 8px;
+    border-radius: 8px;
+}
+
+.os-btn {
+    padding: 8px 20px;
+    background: transparent;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.os-btn.active {
+    background: white;
+    color: var(--primary-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.os-btn:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+/* Botón de gráficas */
+.graphs-toggle-btn {
+    background: white;
+    color: var(--primary-color);
+    border: none;
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: var(--box-shadow);
+}
+
+.graphs-toggle-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* =============================== */
+/* Buscador en header */
+/* =============================== */
+.main-header .filtro-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 10px 14px;
+    border-radius: 8px; /* 👈 más cuadrado y consistente */
+}
+
+.main-header .filtro-group label {
+    color: white;
+    font-weight: 500;
+    font-size: 0.9rem;
+    margin: 0;
+    white-space: nowrap;
+}
+
+#eventSelect {
+    min-width: 250px;
+}
+
+/* Select2 adaptado al header */
+.select2-container--default .select2-selection--single {
+    height: 40px;
+    border-radius: 8px; /* 👈 menos redondeado */
+    border: none;
+    padding: 0 12px;
+    background-color: white;
+    box-shadow: var(--box-shadow);
+    display: flex;
+    align-items: center; /* 👈 centra el texto */
+}
+
+.select2-container--default .select2-selection__rendered {
+    color: var(--text-color);
+    font-size: 0.95rem;
+    line-height: normal; /* 👈 evita desajuste */
+    padding-left: 0; /* quitar espacio extra */
+}
+
+.select2-container--default .select2-selection__arrow {
+    height: 100%;
+    top: 0;
+    right: 6px;
+}
+
+/* Botón consultar */
+#btnConsultar {
+    background: white;
+    color: var(--primary-color);
+    border: none;
+    border-radius: 8px; /* 👈 menos redondeado */
+    padding: 10px 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--box-shadow);
+}
+
+#btnConsultar:hover {
+    background: var(--accent-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* =============================== */
+/* Contenido principal */
+/* =============================== */
+/* Contenedor principal fijo con filtros y resultados */
+.content-main {
+    display: flex;
+    gap: 30px;
+    margin-left: 260px;
+    align-items: flex-start;
+    margin-top: 120px; /* 👈 antes 40px */
+}
+
+
+/* Filtros fijos a la izquierda */
+.filtros-container {
+    position: fixed;
+    top: 140px;        /* 👈 mismo que el padding-top del body */
+    left: 20px;
+    width: 240px;     /* un poco más compacto */
+    max-height: calc(100vh - 110px); /* 👈 no ocupa toda la pantalla */
+    background: var(--card-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 20px;
+    overflow-y: auto; /* scroll interno si es necesario */
+}
+
+.filtros {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.filtro-group label {
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.filtro-select, 
+.filtro-input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #ccc;
+    border-radius: var(--border-radius);
+    font-size: 0.95rem;
+    background-color: #fff;
+    color: var(--text-color);
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+    box-sizing: border-box; /* 👈 evita que se desborde del contenedor */
+}
+
+.filtro-input::placeholder {
+    color: #aaa;
+}
+
+/* Botón analizar */
+#analizarBtn {
+    width: 100%;
+    background: var(--primary-color);
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 10px;
+}
+
+#analizarBtn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+/* =============================== */
+/* Resultados */
+/* =============================== */
+
+#resultados {
+    flex: 1;
+    background: var(--card-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 250px); /* 👈 limita según pantalla y header */
+    height: auto;                    /* 👈 deja que crezca naturalmente */
+}
+
+
+
+/* Compactar los log-items */
+.log-item {
+    background: #fff;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 8px 12px;   /* 👈 más compacto */
+    margin-bottom: 8px;  /* 👈 menos espacio entre items */
+    font-size: 0.85rem;  /* 👈 fuente más pequeña */
+}
+
+.log-header {
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+}
+
+.log-equipos, .log-descripcion {
+    font-size: 0.8rem;   /* 👈 texto más pequeño */
+    margin-bottom: 4px;
+}
+
+.log-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+
+.log-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+}
+
+
+.log-estado-resumen {
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+/* Estado: Sin anomalías (azul agradable) */
+.log-estado-resumen.normal {
+    background-color: #e3f2fd;        /* Azul muy suave */
+    color: #1e88e5;                   /* Azul agradable */
+    border-left: 4px solid #42a5f5;   /* Detalle azul profesional */
+    font-weight: 600;
+}
+
+
+.log-estado-resumen.anomalia {
+    background-color: #fdecea;
+    color: var(--error-color);
+}
+
+/* =============================== */
+/* Gráficas */
+/* =============================== */
+.graphs-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+    transition: all 0.4s ease;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+}
+
+.graphs-container.visible {
+    max-height: 1000px;
+    opacity: 1;
+    padding: 15px 0;
+}
+
+.grafico-container {
+    background: var(--card-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 20px;
+    transition: var(--transition);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.grafico-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.grafico-container h2 {
+    font-size: 1.2rem;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+.graphs-container.fullscreen {
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+.graphs-container.fullscreen .grafico-container {
+    max-width: 800px;
+}
+
+/* =============================== */
+/* Modal con animaciones */
+/* =============================== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background: rgba(0,0,0,0.6);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: #fff;
+    margin: 5% auto;
+    padding: 25px 30px;
+    border-radius: var(--border-radius);
+    max-width: 800px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    position: relative;
+    animation: slideDown 0.4s ease;
+}
+
+.close-modal {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.close-modal:hover {
+    color: var(--error-color);
+    transform: scale(1.1);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-30px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+}
+
+
+.oculto {
+    display: none !important;
+}
+
+.modal-actions {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.modal-actions button {
+    margin: 5px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    background-color: #007bff;
+    color: white;
+    transition: background 0.3s;
+}
+
+.modal-actions button:hover {
+    background-color: #0056b3;
+}
+
+/* Badge de notificación en botones de OS */
+.badge {
+    background: var(--error-color); /* rojo ya definido en tus variables */
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 50%;
+    padding: 2px 6px;
+    margin-left: 6px;
+    display: none; /* oculto por defecto */
+    vertical-align: middle;
+}
+
+.estado-x .estado-icon {
+    color: red;
+    font-weight: bold;
+    margin-right: 6px;
+}
+.estado-check .estado-icon {
+    color: green;
+    font-weight: bold;
+    margin-right: 6px;
+}
+.resolver-btn {
+    margin-left: 10px;
+    padding: 3px 8px;
+    font-size: 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: var(--accent-color);
+    color: white;
+}
+.resolver-btn:hover {
+    background-color: #1d6fa5;
+}
+
+.log-estado-resumen.solucionado {
+    background-color: #fdf5e6; /* beige/naranja claro */
+    color: orange;
+}
+/* 
+--------------------------------------------------------------------------------estilos UNDERTAKER -------------------------------------------------------------------------
+                                                                            Registro
+*/
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    padding: 20px;
+}
+
+    .login-card {
+        background: var(--card-color);
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        padding: 40px;
+        width: 100%;
+        max-width: 500px;
+        animation: slideDown 0.4s ease;
+    }
+
+    .login-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .login-header h1 {
+        color: var(--primary-color);
+        margin-bottom: 10px;
+        font-size: 2rem;
+    }
+
+    .login-header p {
+        color: var(--text-light);
+        margin: 0;
+    }
+
+    .form-row {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        flex: 1;
+        margin-bottom: 0;
+    }
+
+    .form-group.full-width {
+        flex: 100%;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: var(--primary-color);
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1px solid #ddd;
+        border-radius: var(--border-radius);
+        font-size: 1rem;
+        transition: var(--transition);
+        box-sizing: border-box;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: var(--accent-color);
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    }
+
+    .btn-register {
+        width: 100%;
+        background: var(--primary-color);
+        color: white;
+        border: none;
+        padding: 14px;
+        border-radius: var(--border-radius);
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        margin-bottom: 20px;
+    }
+
+    .btn-register:hover {
+        background: var(--primary-hover);
+        transform: translateY(-2px);
+    }
+
+    .login-links {
+        text-align: center;
+    }
+
+    .login-links a {
+        color: var(--accent-color);
+        text-decoration: none;
+        transition: var(--transition);
+    }
+
+    .login-links a:hover {
+        text-decoration: underline;
+    }
+
+    .alert {
+        padding: 12px 16px;
+        border-radius: var(--border-radius);
+        margin-bottom: 20px;
+        font-weight: 500;
+    }
+
+    .alert-success {
+        background-color: #eafaf1;
+        color: var(--success-color);
+        border: 1px solid #d4edda;
+    }
+
+    .alert-error {
+        background-color: #fdecea;
+        color: var(--error-color);
+        border: 1px solid #f5c6cb;
+    }
+
+    .optional {
+        color: var(--text-light);
+        font-style: italic;
+        font-size: 0.9em;
+    }
+/*                                                      Estilos para el login                                                   */
+    .login-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+        padding: 20px;
+    }
+
+    .login-card {
+        background: var(--card-color);
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        padding: 40px;
+        width: 100%;
+        max-width: 400px;
+        animation: slideDown 0.4s ease;
+    }
+
+    .login-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .login-header h1 {
+        color: var(--primary-color);
+        margin-bottom: 10px;
+        font-size: 2rem;
+    }
+
+    .login-header p {
+        color: var(--text-light);
+        margin: 0;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: var(--primary-color);
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1px solid #ddd;
+        border-radius: var(--border-radius);
+        font-size: 1rem;
+        transition: var(--transition);
+        box-sizing: border-box;
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: var(--accent-color);
+        box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+    }
+
+    .btn-login {
+        width: 100%;
+        background: var(--primary-color);
+        color: white;
+        border: none;
+        padding: 14px;
+        border-radius: var(--border-radius);
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        margin-bottom: 20px;
+    }
+
+    .btn-login:hover {
+        background: var(--primary-hover);
+        transform: translateY(-2px);
+    }
+
+    .login-links {
+        text-align: center;
+    }
+
+    .login-links a {
+        color: var(--accent-color);
+        text-decoration: none;
+        transition: var(--transition);
+    }
+
+    .login-links a:hover {
+        text-decoration: underline;
+    }
+
+    .alert {
+        padding: 12px 16px;
+        border-radius: var(--border-radius);
+        margin-bottom: 20px;
+        font-weight: 500;
+    }
+
+    .alert-success {
+        background-color: #eafaf1;
+        color: var(--success-color);
+        border: 1px solid #d4edda;
+    }
+
+    .alert-error {
+        background-color: #fdecea;
+        color: var(--error-color);
+        border: 1px solid #f5c6cb;
+    }
+    .btn-graficas-exclusivas {
+    background: white;
+    color: var(--primary-color);
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: var(--box-shadow);
+    text-decoration: none;
+}
+
+.btn-graficas-exclusivas:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ====== Modal Biblioteca Linux: fondo azul ====== */
+#bibliotecaLinuxModal .modal-content {
+  background: var(--primary-color);   /* azul institucional */
+  color: #fff;
+}
+#bibliotecaLinuxModal .close-modal { color: #fff; }
+#bibliotecaLinuxModal .modal-content h1,
+#bibliotecaLinuxModal .modal-content h2,
+#bibliotecaLinuxModal .modal-content h3,
+#bibliotecaLinuxModal .modal-content p,
+#bibliotecaLinuxModal .modal-content label,
+#bibliotecaLinuxModal .modal-content span {
+  color: #fff;
+}
+/* Inputs y botones dentro del modal para que contrasten */
+#bibliotecaLinuxModal .modal-content input,
+#bibliotecaLinuxModal .modal-content select,
+#bibliotecaLinuxModal .modal-content textarea {
+  background: #fff;
+  color: var(--text-color);
+  border-color: rgba(255,255,255,.35);
+}
+#bibliotecaLinuxModal .modal-content button {
+  background: #fff;
+  color: var(--primary-color);
+}
+
+/* ====== (Alternativa) Fondo celeste ====== */
+#bibliotecaLinuxModal.celeste .modal-content {
+  background: var(--accent-color); /* celeste */
+  color: #fff;
+}
+#bibliotecaLinuxModal.celeste .modal-content button {
+  background: #fff;
+  color: var(--accent-color);
+}
+
+#historialContainer {
+    margin: 20px;
+    padding: 20px;
+    background: #f8f8f8;
+    border-radius: 10px;
+}
+
+.historial-card {
+    background: #fff;
+    margin-bottom: 10px;
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.historial-origen.windows {
+    color: #0078d7;
+    font-weight: bold;
+}
+.historial-origen.linux {
+    color: #2ebc4f;
+    font-weight: bold;
+}
+
+
+
+/* =======================================================
+   ESTILOS SECCIONES SECUNDARIAS (HISTORIAL, GRÁFICAS, BIBLIOTECA)
+   ======================================================= */
+
+/* ---------- HISTORIAL ---------- */
+body.historial-page #historialContainer {
+    margin: 40px auto;
+    max-width: 1000px;
+    background: var(--card-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 30px;
+}
+
+body.historial-page .historial-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    background: #f9fafb;
+    transition: var(--transition);
+}
+body.historial-page .historial-card:hover {
+    background: #eef6ff;
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+}
+body.historial-page .historial-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+body.historial-page .historial-origen {
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 6px;
+    color: white;
+    font-size: 0.9rem;
+}
+body.historial-page .historial-origen.windows {
+    background: linear-gradient(90deg, #2563eb, #3b82f6);
+}
+body.historial-page .historial-origen.linux {
+    background: linear-gradient(90deg, #059669, #10b981);
+}
+
+/* ---------- GRÁFICAS ---------- */
+
+/* === CORRIGE EL ESPACIO EN BLANCO SUPERIOR === */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f5f7fb;         /* Color de fondo original */
+}
+
+/* === HEADER DE GRÁFICAS RESTAURADO (con colores originales) === */
+.graficas-header {
+  width: 100%; /* ancho total */
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color)); /* original */
+  color: white;
+  padding: 1.2rem 2rem;
+  border-radius: 0; /* sin bordes redondeados */
+  margin-bottom: 2rem;
+  box-shadow: var(--box-shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Mantiene el resto centrado */
+.graficas-container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+
+.graficas-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.grafico-card {
+    background: var(--card-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 25px;
+    transition: var(--transition);
+}
+
+.grafico-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.grafico-card h2 {
+    font-size: 1.3rem;
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    text-align: center;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 10px;
+}
+
+.grafico-wrapper {
+    position: relative;
+    height: 300px;
+}
+
+.os-selector-graficas {
+    display: flex;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 8px;
+    border-radius: 8px;
+}
+
+.os-btn-graficas {
+    padding: 8px 20px;
+    background: transparent;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: var(--transition);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.os-btn-graficas.active {
+    background: white;
+    color: var(--primary-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-volver {
+    background: white;
+    color: var(--primary-color);
+    position: relative;
+    left: -15px; /* o -20px si quieres que sobresalga más */
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: var(--box-shadow);
+    text-decoration: none;
+}
+
+.btn-volver:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.loading-graficas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    font-size: 1.2rem;
+    color: var(--text-light);
+}
+
+.graficas-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: var(--card-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 20px;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.stat-alto { color: var(--error-color); }
+.stat-medio { color: var(--warning-color); }
+.stat-bajo { color: var(--success-color); }
+.stat-total { color: var(--primary-color); }
+
+@media (max-width: 1024px) {
+    .graficas-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- BIBLIOTECA ---------- */
+body.biblioteca-page #bibliotecaLinux {
+    max-width: 900px;
+    margin: 40px auto;
+    background: var(--card-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 30px;
+}
+body.biblioteca-page #resultadoPRI .card {
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 12px;
+}
+body.biblioteca-page #resultadoPRI h3 {
+    color: var(--primary-color);
+}
+
+
+/* ==========================================
+   HISTORIAL CON FILTROS Y PAGINACIÓN
+   ========================================== */
+
+.filtro-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.filtro-bar select,
+.filtro-bar input {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+#historialScroll {
+  max-height: 550px;
+  overflow-y: auto;
+  background: var(--card-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  padding: 10px 15px;
+}
+
+/* PAGINACIÓN */
+.paginacion {
+  margin-top: 12px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.paginacion button {
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.paginacion button:hover {
+  background: var(--accent-color);
+  color: white;
+}
+
+.paginacion button.activo {
+  background: var(--accent-color);
+  color: white;
+  font-weight: bold;
+}
+
+.paginacion button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* =============================== */
+/* Botones dentro de modal-content */
+/* =============================== */
+.modal-content button {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin: 6px 4px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.modal-content button:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.modal-content .resolver-btn {
+  background: var(--accent-color);
+  color: #fff;
+}
+
+.modal-content .resolver-btn:hover {
+  background: #1d6fa5;
+}
+
+.modal-content .detalle-acciones button {
+  background: var(--accent-color);
+}
+
+.modal-content .detalle-acciones button:hover {
+  background: var(--primary-hover);
+}
+
+.modal-content .detalle-acciones-general button {
+  background: var(--secondary-color);
+}
+
+.modal-content .detalle-acciones-general button:hover {
+  background: #c0392b;
+}
+
+
+/* =============================== */
+/* 👁️ Modales de Apariciones y Detalles */
+/* =============================== */
+
+#modalApariciones .modal-content,
+#modalDetalleAparicion .modal-content {
+  max-width: 700px;
+}
+
+.aparicion-item {
+  background: #f9f9f9;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.btn-ver-detalle {
+  background: var(--accent-color);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.2s ease;
+}
+
+.btn-ver-detalle:hover {
+  background: var(--primary-hover);
+}
+
+.btn-ojo {
+  background: var(--info-color);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  margin-top: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-ojo:hover {
+  background: var(--primary-hover);
+}
+
+/* Pre de detalle de aparición */
+#detalleTexto {
+  background: #f4f4f4;
+  border-radius: 6px;
+  padding: 12px;
+  max-height: 400px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+
+/* =============================== */
+/* Contenedor con scroll para los log-items */
+/* =============================== */
+#resultados {
+    flex: 1;
+    background: var(--card-color);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    height: 80vh; /* 👈 limita la altura general */
+}
+
+#resultadosScroll {
+    overflow-y: auto;
+    flex: 1;
+    padding-right: 8px;
+}
+
+/* Ajuste visual del scroll */
+#resultadosScroll::-webkit-scrollbar {
+    width: 8px;
+}
+
+#resultadosScroll::-webkit-scrollbar-thumb {
+    background: var(--accent-color);
+    border-radius: 4px;
+}
+
+#resultadosScroll::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
+
+
+/* =============================== */
+/* Contenedor con scroll en detalle-subtitulo dentro de modal-content */
+/* =============================== */
+.modal-content .detalle-scroll {
+    max-height: 400px;   /* 👈 ajusta el alto visible del área */
+    overflow-y: auto;    /* 👈 scroll interno vertical */
+    margin-top: 10px;
+    padding-right: 10px;
+    border-top: 1px solid #eee;
+}
+
+/* Ajuste visual del scrollbar */
+.modal-content .detalle-scroll::-webkit-scrollbar {
+    width: 8px;
+}
+.modal-content .detalle-scroll::-webkit-scrollbar-thumb {
+    background: var(--accent-color);
+    border-radius: 4px;
+}
+.modal-content .detalle-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
+
+.os-btn.active {
+    border: 2px solid var(--primary-color); /* 👈 color principal del tema */
+}
+
+.os-selector {
+    position: fixed;
+    top: 15px;              /* Distancia desde la parte superior */
+    left: 300px;             /* Ajusta según el margen del header */
+    z-index: 1500;          /* Por encima del contenido, pero debajo de modales */
+    background: rgba(255, 255, 255, 0.15);
+    padding: 8px 10px;
+    border-radius: 8px;
+    backdrop-filter: blur(4px); /* efecto sutil */
+}
+
+
+/* =============================== */
+/* Alineación uniforme del header */
+/* =============================== */
+.main-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;    /* 👈 fuerza que todos tengan la misma altura */
+    justify-content: space-between;
+    gap: 10px;
+}
+
+/* Todos los hijos del header (botones, grupos, selectores, etc.) */
+.main-header > * {
+    display: flex;
+    align-items: center;     /* centra verticalmente */
+    height: 50px;            /* 👈 alto uniforme (ajusta a gusto, ej. 45px o 60px) */
+    box-sizing: border-box;  /* evita desbordes por padding */
+}
+
+/* Ajuste visual opcional para botones y filtros */
+.main-header button,
+.main-header select,
+.main-header input {
+    height: 100%;            /* se adaptan al alto del header */
+}
+
+/* =============================== */
+/* Corrección: modal sobre el header */
+/* =============================== */
+.modal {
+    position: fixed;
+    z-index: 5000 !important; /* 👈 por encima del header (que tiene 1000) */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Asegura que el contenido del modal esté centrado y no se corte */
+.modal-content {
+    position: relative;
+    z-index: 6000;
+    margin: auto;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+/* Ajuste para mantener os-selector alineado y sin solaparse */
+.main-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;     /* centra verticalmente */
+    justify-content: space-between;
+    gap: 12px;
+    height: auto;
+}
+
+.os-selector {
+    position: relative;      /* 👈 ya no fijo, sigue el flujo del header */
+    top: 0;
+    left: 0;
+    z-index: auto;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 6px 8px;
+    border-radius: 8px;
+}
+
+/* =============================== */
+/* Posición estable para os-selector */
+/* =============================== */
+.main-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* 👈 todo comienza desde la izquierda */
+    gap: 20px;                   /* espacio entre secciones */
+}
+
+.main-header h1 {
+    flex-shrink: 0; /* evita que se deforme o cambie de tamaño */
+}
+
+.os-selector {
+    flex-shrink: 0; /* evita que cambie su tamaño */
+    margin-left: 20px; /* separa del título */
+}
+
+.header-right {
+    margin-left: auto; /* fuerza los elementos del lado derecho al final */
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+
+/* =============================== */
+/* Reparación: modal visible encima de todo */
+/* =============================== */
+#bibliotecaLinuxModal {
+    display: none;
+    position: fixed;
+    z-index: 9999 !important; /* más alto que el header y la os-selector */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    align-items: center;
+    justify-content: center;
+}
+
+/* Asegura que el contenido del modal no quede fuera de vista */
+#bibliotecaLinuxModal .modal-content {
+    position: relative;
+    z-index: 10000;
+    margin: auto;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+/* Si la os-selector está fija, que no bloquee clics */
+.os-selector {
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+
+/* ====================================================== */
+/* 🔧 FIX: Modal Biblioteca Linux no visible por CSS */
+/* ====================================================== */
+#bibliotecaLinuxModal {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none; /* se activa con JS */
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 9999 !important; /* encima del header y selector OS */
+}
+
+/* Contenido del modal */
+#bibliotecaLinuxModal .modal-content {
+    position: relative;
+    background: #fff;
+    color: var(--text-color, #222);
+    padding: 20px 25px;
+    border-radius: 12px;
+    max-width: 720px;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    z-index: 10000 !important;
+}
+
+/* Botón de cierre visible y clickeable */
+#bibliotecaLinuxModal .close-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #333;
+    z-index: 10001;
+}
+
+/* Evita que algo del header tape el modal */
+.main-header, .os-selector {
+    z-index: 1000 !important;
+}
+
+/* ====================================================== */
+/* ✅ Modal Biblioteca Linux (restaurado con color azul) */
+/* ====================================================== */
+#bibliotecaLinuxModal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none; /* se activa con JS */
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 9999 !important;
+}
+
+#bibliotecaLinuxModal .modal-content {
+    position: relative;
+    background: var(--primary-color);  /* 🔵 fondo azul institucional */
+    color: #fff;
+    padding: 25px 30px;
+    border-radius: 12px;
+    max-width: 720px;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    z-index: 10000;
+}
+
+/* Asegura contraste en textos e inputs */
+#bibliotecaLinuxModal .modal-content h2,
+#bibliotecaLinuxModal .modal-content h3,
+#bibliotecaLinuxModal .modal-content p,
+#bibliotecaLinuxModal .modal-content label,
+#bibliotecaLinuxModal .modal-content span {
+    color: #fff;
+}
+
+#bibliotecaLinuxModal .modal-content input,
+#bibliotecaLinuxModal .modal-content button {
+    background: #fff;
+    color: var(--primary-color);
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+#bibliotecaLinuxModal .close-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #fff;
+    z-index: 10001;
+}
+
+/* ====================================================== */
+/* Estilo del botón 📚 Biblioteca Linux                   */
+/* ====================================================== */
+#btnBibliotecaLinux {
+    background: var(--primary-color);        /* azul institucional */
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: var(--box-shadow, 0 3px 8px rgba(0, 0, 0, 0.15));
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#btnBibliotecaLinux:hover {
+    background: var(--accent-color, #1e90ff);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+#btnBibliotecaLinux:active {
+    transform: translateY(0);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+
+.btn-info {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--box-shadow);
+}
+
+.btn-info:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.detalle-card {
+  background: #f8f9fa;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  margin-bottom: 15px;
+  padding: 15px;
+  transition: all 0.3s ease;
+}
+
+.detalle-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.detalle-card.removed {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: all 0.3s ease;
+}
+#btnLogout {
+    background: #ff4d4d;
+    color: white;
+}
+
+#btnLogout:hover {
+    background: #ff1a1a;
+    transform: translateY(-2px);
+}
+.btn-limpiar {
+    background: #f1c40f;
+    color: #333;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-left: 8px;
+}
+
+.btn-limpiar:hover {
+    background: #f39c12;
+    transform: translateY(-2px);
+}

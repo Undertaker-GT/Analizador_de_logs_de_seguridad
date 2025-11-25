@@ -1,0 +1,2596 @@
+02/06/2025 22:00,192.168.1.158,57693,02/06/2025,22:00:53,PC-1,AUDIT_SUCCESS,4624,Se,"inició sesión correctamente en una cuenta.
+
+Firmante:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Información de inicio de sesión:
+	Tipo de inicio de sesión:		5
+	Modo de administrador restringido:	-
+	Credential Guard remota:	-
+	Cuenta virtual:		No
+	Token elevado:		Sí
+
+Nivel de suplantación:		Suplantación
+
+Nuevo inicio de sesión:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		SYSTEM
+	Dominio de cuenta:		NT AUTHORITY
+	Id. de inicio de sesión:		0x3E7
+	Inicio de sesión vinculado:		0x0
+	Nombre de cuenta de red:	-
+	Dominio de cuenta de red:	-
+	GUID de inicio de sesión:		{00000000-0000-0000-0000-000000000000}
+
+Información de proceso:
+	Id. de proceso:		0x410
+	Nombre de proceso:		C:\Windows\System32\services.exe
+
+Información de red:
+	Nombre de estación de trabajo:	-
+	Dirección de red de origen:	-
+	Puerto de origen:		-
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		Advapi  
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:		0
+
+Este evento se genera cuando se crea una sesión de inicio. Lo genera el equipo al que se tuvo acceso.
+
+Los campos de firmante indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se realizó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Nuevo inicio de sesión indican la cuenta para la que se creó el nuevo inicio de sesión, es decir, aquella en la que se inició la sesión.
+
+Los campos de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+El campo de nivel de suplantación indica en qué medida un proceso en la sesión de inicio de sesión puede suplantar.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- GUID de inicio de sesión es un identificador único que se puede usar para correlacionar este evento con un evento KDC.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+03/06/2025 22:00,192.168.1.159,57693,02/06/2025,22:00:53,PC-2,AUDIT_SUCCESS,4672,Se,"asignaron privilegios especiales a un nuevo inicio de sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		SYSTEM
+	Dominio de cuenta:		NT AUTHORITY
+	Id. de inicio de sesión:		0x3E7
+
+Privilegios:		SeAssignPrimaryTokenPrivilege
+			SeTcbPrivilege
+			SeSecurityPrivilege
+			SeTakeOwnershipPrivilege
+			SeLoadDriverPrivilege
+			SeBackupPrivilege
+			SeRestorePrivilege
+			SeDebugPrivilege
+			SeAuditPrivilege
+			SeSystemEnvironmentPrivilege
+			SeImpersonatePrivilege
+			SeDelegateSessionUserImpersonatePrivilege",
+04/06/2025 22:00,192.168.1.160,57693,02/06/2025,22:00:53,PC-3,AUDIT_SUCCESS,4798,Se,"enumeró la pertenencia a grupos locales de un usuario.
+
+Firmante:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Usuario:
+	Id. de seguridad:		S-1-5-21-4203469081-4129680180-712026957-1001
+	Nombre de cuenta:		Principal
+	Dominio de cuenta:		PC
+
+Información de proceso:
+	Id. de proceso:		0x4a9c
+	Nombre de proceso:		C:\Windows\System32\LogonUI.exe",
+05/06/2025 22:00,192.168.1.161,57693,02/06/2025,22:00:53,PC-4,AUDIT_SUCCESS,4624,Se,"inició sesión correctamente en una cuenta.
+
+Firmante:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Información de inicio de sesión:
+	Tipo de inicio de sesión:		5
+	Modo de administrador restringido:	-
+	Credential Guard remota:	-
+	Cuenta virtual:		No
+	Token elevado:		Sí
+
+Nivel de suplantación:		Suplantación
+
+Nuevo inicio de sesión:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		SYSTEM
+	Dominio de cuenta:		NT AUTHORITY
+	Id. de inicio de sesión:		0x3E7
+	Inicio de sesión vinculado:		0x0
+	Nombre de cuenta de red:	-
+	Dominio de cuenta de red:	-
+	GUID de inicio de sesión:		{00000000-0000-0000-0000-000000000000}
+
+Información de proceso:
+	Id. de proceso:		0x410
+	Nombre de proceso:		C:\Windows\System32\services.exe
+
+Información de red:
+	Nombre de estación de trabajo:	-
+	Dirección de red de origen:	-
+	Puerto de origen:		-
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		Advapi  
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:		0
+
+Este evento se genera cuando se crea una sesión de inicio. Lo genera el equipo al que se tuvo acceso.
+
+Los campos de firmante indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se realizó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Nuevo inicio de sesión indican la cuenta para la que se creó el nuevo inicio de sesión, es decir, aquella en la que se inició la sesión.
+
+Los campos de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+El campo de nivel de suplantación indica en qué medida un proceso en la sesión de inicio de sesión puede suplantar.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- GUID de inicio de sesión es un identificador único que se puede usar para correlacionar este evento con un evento KDC.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",
+06/06/2025 22:00,192.168.1.162,57693,02/06/2025,22:00:53,PC-5,AUDIT_SUCCESS,4672,Se,"asignaron privilegios especiales a un nuevo inicio de sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		SYSTEM
+	Dominio de cuenta:		NT AUTHORITY
+	Id. de inicio de sesión:		0x3E7
+
+Privilegios:		SeAssignPrimaryTokenPrivilege
+			SeTcbPrivilege
+			SeSecurityPrivilege
+			SeTakeOwnershipPrivilege
+			SeLoadDriverPrivilege
+			SeBackupPrivilege
+			SeRestorePrivilege
+			SeDebugPrivilege
+			SeAuditPrivilege
+			SeSystemEnvironmentPrivilege
+			SeImpersonatePrivilege
+			SeDelegateSessionUserImpersonatePrivilege",
+07/06/2025 22:00,192.168.1.163,57693,02/06/2025,22:00:55,PC-6,AUDIT_FAILURE,4625,Solucionado,"de una cuenta al iniciar sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Tipo de inicio de sesión:			2
+
+Cuenta con error de inicio de sesión: 
+	Id. de seguridad:		S-1-0-0
+	Nombre de cuenta:		Principal
+	Dominio de cuenta:		PC
+
+Información de error:
+	Motivo del error:		Nombre de usuario desconocido o contraseña incorrecta
+	Estado:			0xC000006D
+	Subestado:		0xC000006A
+
+Información de proceso:
+	Id. de proceso del autor de la llamada:	0x78c
+	Nombre de proceso del autor de la llamada:	C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	PC
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:	0
+
+Este evento se genera cuando se produce un error en una solicitud de inicio de sesión. Lo genera el equipo al que se intentó tener acceso.
+
+Los campos de sujeto indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se solicitó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Información de proceso indican la cuenta y el proceso en el sistema que solicitó el inicio de sesión.
+
+Los campos Información de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",
+08/06/2025 22:00,192.168.1.164,57693,02/06/2025,22:00:57,PC-7,AUDIT_FAILURE,4625,Solucionado,"de una cuenta al iniciar sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Tipo de inicio de sesión:			2
+
+Cuenta con error de inicio de sesión: 
+	Id. de seguridad:		S-1-0-0
+	Nombre de cuenta:		Principal
+	Dominio de cuenta:		PC
+
+Información de error:
+	Motivo del error:		Nombre de usuario desconocido o contraseña incorrecta
+	Estado:			0xC000006D
+	Subestado:		0xC000006A
+
+Información de proceso:
+	Id. de proceso del autor de la llamada:	0x78c
+	Nombre de proceso del autor de la llamada:	C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	PC
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:	0
+
+Este evento se genera cuando se produce un error en una solicitud de inicio de sesión. Lo genera el equipo al que se intentó tener acceso.
+
+Los campos de sujeto indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se solicitó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Información de proceso indican la cuenta y el proceso en el sistema que solicitó el inicio de sesión.
+
+Los campos Información de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",
+09/06/2025 22:00,192.168.1.165,57693,02/06/2025,22:00:58,PC-8,AUDIT_FAILURE,4625,Solucionado,"de una cuenta al iniciar sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Tipo de inicio de sesión:			2
+
+Cuenta con error de inicio de sesión: 
+	Id. de seguridad:		S-1-0-0
+	Nombre de cuenta:		Principal
+	Dominio de cuenta:		PC
+
+Información de error:
+	Motivo del error:		Nombre de usuario desconocido o contraseña incorrecta
+	Estado:			0xC000006D
+	Subestado:		0xC000006A
+
+Información de proceso:
+	Id. de proceso del autor de la llamada:	0x78c
+	Nombre de proceso del autor de la llamada:	C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	PC
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:	0
+
+Este evento se genera cuando se produce un error en una solicitud de inicio de sesión. Lo genera el equipo al que se intentó tener acceso.
+
+Los campos de sujeto indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se solicitó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Información de proceso indican la cuenta y el proceso en el sistema que solicitó el inicio de sesión.
+
+Los campos Información de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",
+10/06/2025 22:00,192.168.1.166,57693,02/06/2025,22:01:02,PC-9,AUDIT_FAILURE,4625,Solucionado,"de una cuenta al iniciar sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Tipo de inicio de sesión:			2
+
+Cuenta con error de inicio de sesión: 
+	Id. de seguridad:		S-1-0-0
+	Nombre de cuenta:		Principal
+	Dominio de cuenta:		PC
+
+Información de error:
+	Motivo del error:		Nombre de usuario desconocido o contraseña incorrecta
+	Estado:			0xC000006D
+	Subestado:		0xC000006A
+
+Información de proceso:
+	Id. de proceso del autor de la llamada:	0x78c
+	Nombre de proceso del autor de la llamada:	C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	PC
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:	0
+
+Este evento se genera cuando se produce un error en una solicitud de inicio de sesión. Lo genera el equipo al que se intentó tener acceso.
+
+Los campos de sujeto indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se solicitó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Información de proceso indican la cuenta y el proceso en el sistema que solicitó el inicio de sesión.
+
+Los campos Información de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",
+11/06/2025 22:00,192.168.1.167,57693,02/06/2025,22:01:05,PC-10,AUDIT_SUCCESS,4798,Se,"enumeró la pertenencia a grupos locales de un usuario.
+
+Firmante:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Usuario:
+	Id. de seguridad:		S-1-5-21-4203469081-4129680180-712026957-1001
+	Nombre de cuenta:		Principal
+	Dominio de cuenta:		PC
+
+Información de proceso:
+	Id. de proceso:		0x424
+	Nombre de proceso:		C:\Windows\System32\lsass.exe",
+12/06/2025 22:00,192.168.1.168,57693,02/06/2025,22:01:05,PC-11,AUDIT_SUCCESS,4648,Se,"intentó iniciar sesión con credenciales explícitas.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+	GUID de inicio de sesión:		{00000000-0000-0000-0000-000000000000}
+
+Cuenta cuyas credenciales se usaron:
+	Nombre de cuenta:		Principal
+	Dominio de cuenta:		PC
+	GUID de inicio de sesión:		{00000000-0000-0000-0000-000000000000}
+
+Servidor de destino:
+	Nombre de servidor de destino:	localhost
+	Información adicional:	localhost
+
+Información de proceso:
+	Id. de proceso:	0x78c
+	Nombre de proceso:		C:\Windows\System32\svchost.exe
+
+Información de red:
+	Dirección de red:	127.0.0.1
+	Puerto:			0
+
+Este evento se genera cuando un proceso intenta iniciar sesión en una cuenta especificando explícitamente las credenciales de la cuenta. Suele producirse en configuraciones de tipo de lote como tareas programadas, o cuando se usa el comando RUNAS.",
+13/06/2025 22:00,192.168.1.169,57693,02/06/2025,22:01:05,PC-12,AUDIT_SUCCESS,4624,Se,"inició sesión correctamente en una cuenta.
+
+Firmante:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Información de inicio de sesión:
+	Tipo de inicio de sesión:		2
+	Modo de administrador restringido:	-
+	Credential Guard remota:	-
+	Cuenta virtual:		No
+	Token elevado:		Sí
+
+Nivel de suplantación:		Suplantación
+
+Nuevo inicio de sesión:
+	Id. de seguridad:		S-1-5-21-4203469081-4129680180-712026957-1001
+	Nombre de cuenta:		Principal
+	Dominio de cuenta:		PC
+	Id. de inicio de sesión:		0x4E602801
+	Inicio de sesión vinculado:		0x4E60283B
+	Nombre de cuenta de red:	-
+	Dominio de cuenta de red:	-
+	GUID de inicio de sesión:		{00000000-0000-0000-0000-000000000000}
+
+Información de proceso:
+	Id. de proceso:		0x78c
+	Nombre de proceso:		C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	PC
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:		0
+
+Este evento se genera cuando se crea una sesión de inicio. Lo genera el equipo al que se tuvo acceso.
+
+Los campos de firmante indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se realizó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Nuevo inicio de sesión indican la cuenta para la que se creó el nuevo inicio de sesión, es decir, aquella en la que se inició la sesión.
+
+Los campos de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+El campo de nivel de suplantación indica en qué medida un proceso en la sesión de inicio de sesión puede suplantar.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- GUID de inicio de sesión es un identificador único que se puede usar para correlacionar este evento con un evento KDC.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+14/06/2025 22:00,192.168.1.170,57693,02/06/2025,22:01:05,PC-13,AUDIT_SUCCESS,4624,Se,"inició sesión correctamente en una cuenta.
+
+Firmante:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Información de inicio de sesión:
+	Tipo de inicio de sesión:		2
+	Modo de administrador restringido:	-
+	Credential Guard remota:	-
+	Cuenta virtual:		No
+	Token elevado:		No
+
+Nivel de suplantación:		Suplantación
+
+Nuevo inicio de sesión:
+	Id. de seguridad:		S-1-5-21-4203469081-4129680180-712026957-1001
+	Nombre de cuenta:		Principal
+	Dominio de cuenta:		PC
+	Id. de inicio de sesión:		0x4E60283B
+	Inicio de sesión vinculado:		0x4E602801
+	Nombre de cuenta de red:	-
+	Dominio de cuenta de red:	-
+	GUID de inicio de sesión:		{00000000-0000-0000-0000-000000000000}
+
+Información de proceso:
+	Id. de proceso:		0x78c
+	Nombre de proceso:		C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	PC
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:		0
+
+Este evento se genera cuando se crea una sesión de inicio. Lo genera el equipo al que se tuvo acceso.
+
+Los campos de firmante indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se realizó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Nuevo inicio de sesión indican la cuenta para la que se creó el nuevo inicio de sesión, es decir, aquella en la que se inició la sesión.
+
+Los campos de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+El campo de nivel de suplantación indica en qué medida un proceso en la sesión de inicio de sesión puede suplantar.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- GUID de inicio de sesión es un identificador único que se puede usar para correlacionar este evento con un evento KDC.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+15/06/2025 22:00,192.168.1.171,57693,02/06/2025,22:01:05,PC-14,AUDIT_SUCCESS,4672,Se,"asignaron privilegios especiales a un nuevo inicio de sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-21-4203469081-4129680180-712026957-1001
+	Nombre de cuenta:		Principal
+	Dominio de cuenta:		PC
+	Id. de inicio de sesión:		0x4E602801
+
+Privilegios:		SeSecurityPrivilege
+			SeTakeOwnershipPrivilege
+			SeLoadDriverPrivilege
+			SeBackupPrivilege
+			SeRestorePrivilege
+			SeDebugPrivilege
+			SeSystemEnvironmentPrivilege
+			SeImpersonatePrivilege
+			SeDelegateSessionUserImpersonatePrivilege",
+16/06/2025 22:00,192.168.1.172,57693,02/06/2025,22:01:05,PC-15,AUDIT_SUCCESS,4634,Se,"cerró sesión en una cuenta.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-21-4203469081-4129680180-712026957-1001
+	Nombre de cuenta:		Principal
+	Dominio de cuenta:		PC
+	Id. de inicio de sesión:		0x4E60283B
+
+Tipo de inicio de sesión:			2
+
+Este evento se genera cuando se destruye una sesión de inicio. Puede estar correlacionado de manera positiva con un evento de inicio de sesión mediante el valor Id. de inicio de sesión. Los id. de inicio de sesión solo son únicos entre reinicios en el mismo equipo.",
+17/06/2025 22:00,192.168.1.173,57693,02/06/2025,22:01:05,PC-16,AUDIT_SUCCESS,4634,Se,"cerró sesión en una cuenta.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-21-4203469081-4129680180-712026957-1001
+	Nombre de cuenta:		Principal
+	Dominio de cuenta:		PC
+	Id. de inicio de sesión:		0x4E602801
+
+Tipo de inicio de sesión:			2
+
+Este evento se genera cuando se destruye una sesión de inicio. Puede estar correlacionado de manera positiva con un evento de inicio de sesión mediante el valor Id. de inicio de sesión. Los id. de inicio de sesión solo son únicos entre reinicios en el mismo equipo.",
+18/06/2025 22:00,192.168.1.38,62517,03/06/2025,06:01:16,WIN-RJKU0D03DVA,AUDIT_FAILURE,4625,Solucionado,"de una cuenta al iniciar sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		WIN-RJKU0D03DVA$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Tipo de inicio de sesión:			7
+
+Cuenta con error de inicio de sesión: 
+	Id. de seguridad:		S-1-0-0
+	Nombre de cuenta:		Administrador
+	Dominio de cuenta:		WIN-RJKU0D03DVA
+
+Información de error:
+	Motivo del error:		Nombre de usuario desconocido o contraseña incorrecta
+	Estado:			0xC000006D
+	Subestado:		0xC000006A
+
+Información de proceso:
+	Id. de proceso del autor de la llamada:	0x7e4
+	Nombre de proceso del autor de la llamada:	C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	WIN-RJKU0D03DVA
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:	0
+
+Este evento se genera cuando se produce un error en una solicitud de inicio de sesión. Lo genera el equipo al que se intentó tener acceso.
+
+Los campos de sujeto indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se solicitó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Información de proceso indican la cuenta y el proceso en el sistema que solicitó el inicio de sesión.
+
+Los campos Información de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+19/06/2025 22:00,192.168.1.38,62517,03/06/2025,06:01:17,WIN-RJKU0D03DVA,AUDIT_FAILURE,4625,Solucionado,"de una cuenta al iniciar sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		WIN-RJKU0D03DVA$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Tipo de inicio de sesión:			7
+
+Cuenta con error de inicio de sesión: 
+	Id. de seguridad:		S-1-0-0
+	Nombre de cuenta:		Administrador
+	Dominio de cuenta:		WIN-RJKU0D03DVA
+
+Información de error:
+	Motivo del error:		Nombre de usuario desconocido o contraseña incorrecta
+	Estado:			0xC000006D
+	Subestado:		0xC000006A
+
+Información de proceso:
+	Id. de proceso del autor de la llamada:	0x7e4
+	Nombre de proceso del autor de la llamada:	C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	WIN-RJKU0D03DVA
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:	0
+
+Este evento se genera cuando se produce un error en una solicitud de inicio de sesión. Lo genera el equipo al que se intentó tener acceso.
+
+Los campos de sujeto indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se solicitó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Información de proceso indican la cuenta y el proceso en el sistema que solicitó el inicio de sesión.
+
+Los campos Información de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+20/06/2025 22:00,192.168.1.38,62517,03/06/2025,06:01:19,WIN-RJKU0D03DVA,AUDIT_FAILURE,4625,Solucionado,"de una cuenta al iniciar sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		WIN-RJKU0D03DVA$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Tipo de inicio de sesión:			7
+
+Cuenta con error de inicio de sesión: 
+	Id. de seguridad:		S-1-0-0
+	Nombre de cuenta:		Administrador
+	Dominio de cuenta:		WIN-RJKU0D03DVA
+
+Información de error:
+	Motivo del error:		Nombre de usuario desconocido o contraseña incorrecta
+	Estado:			0xC000006D
+	Subestado:		0xC000006A
+
+Información de proceso:
+	Id. de proceso del autor de la llamada:	0x7e4
+	Nombre de proceso del autor de la llamada:	C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	WIN-RJKU0D03DVA
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:	0
+
+Este evento se genera cuando se produce un error en una solicitud de inicio de sesión. Lo genera el equipo al que se intentó tener acceso.
+
+Los campos de sujeto indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se solicitó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Información de proceso indican la cuenta y el proceso en el sistema que solicitó el inicio de sesión.
+
+Los campos Información de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+21/06/2025 22:00,192.168.1.38,62517,03/06/2025,06:01:19,WIN-RJKU0D03DVA,AUDIT_FAILURE,4625,Solucionado,"de una cuenta al iniciar sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		WIN-RJKU0D03DVA$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Tipo de inicio de sesión:			7
+
+Cuenta con error de inicio de sesión: 
+	Id. de seguridad:		S-1-0-0
+	Nombre de cuenta:		Administrador
+	Dominio de cuenta:		WIN-RJKU0D03DVA
+
+Información de error:
+	Motivo del error:		Nombre de usuario desconocido o contraseña incorrecta
+	Estado:			0xC000006D
+	Subestado:		0xC000006A
+
+Información de proceso:
+	Id. de proceso del autor de la llamada:	0x7e4
+	Nombre de proceso del autor de la llamada:	C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	WIN-RJKU0D03DVA
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:	0
+
+Este evento se genera cuando se produce un error en una solicitud de inicio de sesión. Lo genera el equipo al que se intentó tener acceso.
+
+Los campos de sujeto indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se solicitó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Información de proceso indican la cuenta y el proceso en el sistema que solicitó el inicio de sesión.
+
+Los campos Información de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+22/06/2025 22:00,192.168.1.38,62517,03/06/2025,06:01:19,WIN-RJKU0D03DVA,AUDIT_FAILURE,4625,Solucionado,"de una cuenta al iniciar sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		WIN-RJKU0D03DVA$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Tipo de inicio de sesión:			7
+
+Cuenta con error de inicio de sesión: 
+	Id. de seguridad:		S-1-0-0
+	Nombre de cuenta:		Administrador
+	Dominio de cuenta:		WIN-RJKU0D03DVA
+
+Información de error:
+	Motivo del error:		Nombre de usuario desconocido o contraseña incorrecta
+	Estado:			0xC000006D
+	Subestado:		0xC000006A
+
+Información de proceso:
+	Id. de proceso del autor de la llamada:	0x7e4
+	Nombre de proceso del autor de la llamada:	C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	WIN-RJKU0D03DVA
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:	0
+
+Este evento se genera cuando se produce un error en una solicitud de inicio de sesión. Lo genera el equipo al que se intentó tener acceso.
+
+Los campos de sujeto indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se solicitó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Información de proceso indican la cuenta y el proceso en el sistema que solicitó el inicio de sesión.
+
+Los campos Información de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+23/06/2025 22:00,192.168.1.38,62517,03/06/2025,06:01:19,WIN-RJKU0D03DVA,AUDIT_FAILURE,4625,Solucionado,"de una cuenta al iniciar sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		WIN-RJKU0D03DVA$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Tipo de inicio de sesión:			7
+
+Cuenta con error de inicio de sesión: 
+	Id. de seguridad:		S-1-0-0
+	Nombre de cuenta:		Administrador
+	Dominio de cuenta:		WIN-RJKU0D03DVA
+
+Información de error:
+	Motivo del error:		Nombre de usuario desconocido o contraseña incorrecta
+	Estado:			0xC000006D
+	Subestado:		0xC000006A
+
+Información de proceso:
+	Id. de proceso del autor de la llamada:	0x7e4
+	Nombre de proceso del autor de la llamada:	C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	WIN-RJKU0D03DVA
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:	0
+
+Este evento se genera cuando se produce un error en una solicitud de inicio de sesión. Lo genera el equipo al que se intentó tener acceso.
+
+Los campos de sujeto indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se solicitó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Información de proceso indican la cuenta y el proceso en el sistema que solicitó el inicio de sesión.
+
+Los campos Información de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+24/06/2025 22:00,192.168.1.38,62517,03/06/2025,06:01:19,WIN-RJKU0D03DVA,AUDIT_FAILURE,4625,Solucionado,"de una cuenta al iniciar sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		WIN-RJKU0D03DVA$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Tipo de inicio de sesión:			7
+
+Cuenta con error de inicio de sesión: 
+	Id. de seguridad:		S-1-0-0
+	Nombre de cuenta:		Administrador
+	Dominio de cuenta:		WIN-RJKU0D03DVA
+
+Información de error:
+	Motivo del error:		Nombre de usuario desconocido o contraseña incorrecta
+	Estado:			0xC000006D
+	Subestado:		0xC000006A
+
+Información de proceso:
+	Id. de proceso del autor de la llamada:	0x7e4
+	Nombre de proceso del autor de la llamada:	C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	WIN-RJKU0D03DVA
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:	0
+
+Este evento se genera cuando se produce un error en una solicitud de inicio de sesión. Lo genera el equipo al que se intentó tener acceso.
+
+Los campos de sujeto indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se solicitó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Información de proceso indican la cuenta y el proceso en el sistema que solicitó el inicio de sesión.
+
+Los campos Información de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+25/06/2025 22:00,192.168.1.38,62517,03/06/2025,06:01:19,WIN-RJKU0D03DVA,AUDIT_FAILURE,4625,Solucionado,"de una cuenta al iniciar sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		WIN-RJKU0D03DVA$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Tipo de inicio de sesión:			7
+
+Cuenta con error de inicio de sesión: 
+	Id. de seguridad:		S-1-0-0
+	Nombre de cuenta:		Administrador
+	Dominio de cuenta:		WIN-RJKU0D03DVA
+
+Información de error:
+	Motivo del error:		Nombre de usuario desconocido o contraseña incorrecta
+	Estado:			0xC000006D
+	Subestado:		0xC000006A
+
+Información de proceso:
+	Id. de proceso del autor de la llamada:	0x7e4
+	Nombre de proceso del autor de la llamada:	C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	WIN-RJKU0D03DVA
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:	0
+
+Este evento se genera cuando se produce un error en una solicitud de inicio de sesión. Lo genera el equipo al que se intentó tener acceso.
+
+Los campos de sujeto indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se solicitó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Información de proceso indican la cuenta y el proceso en el sistema que solicitó el inicio de sesión.
+
+Los campos Información de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+26/06/2025 22:00,192.168.1.38,62517,03/06/2025,06:01:19,WIN-RJKU0D03DVA,AUDIT_FAILURE,4625,Solucionado,"de una cuenta al iniciar sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		WIN-RJKU0D03DVA$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Tipo de inicio de sesión:			7
+
+Cuenta con error de inicio de sesión: 
+	Id. de seguridad:		S-1-0-0
+	Nombre de cuenta:		Administrador
+	Dominio de cuenta:		WIN-RJKU0D03DVA
+
+Información de error:
+	Motivo del error:		Nombre de usuario desconocido o contraseña incorrecta
+	Estado:			0xC000006D
+	Subestado:		0xC000006A
+
+Información de proceso:
+	Id. de proceso del autor de la llamada:	0x7e4
+	Nombre de proceso del autor de la llamada:	C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	WIN-RJKU0D03DVA
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:	0
+
+Este evento se genera cuando se produce un error en una solicitud de inicio de sesión. Lo genera el equipo al que se intentó tener acceso.
+
+Los campos de sujeto indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se solicitó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Información de proceso indican la cuenta y el proceso en el sistema que solicitó el inicio de sesión.
+
+Los campos Información de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+02/06/2025 22:00,192.168.1.158,57693,02/06/2025,22:00:53,PC-1,AUDIT_SUCCESS,4624,Se,"inició sesión correctamente en una cuenta.
+
+Firmante:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Información de inicio de sesión:
+	Tipo de inicio de sesión:		5
+	Modo de administrador restringido:	-
+	Credential Guard remota:	-
+	Cuenta virtual:		No
+	Token elevado:		Sí
+
+Nivel de suplantación:		Suplantación
+
+Nuevo inicio de sesión:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		SYSTEM
+	Dominio de cuenta:		NT AUTHORITY
+	Id. de inicio de sesión:		0x3E7
+	Inicio de sesión vinculado:		0x0
+	Nombre de cuenta de red:	-
+	Dominio de cuenta de red:	-
+	GUID de inicio de sesión:		{00000000-0000-0000-0000-000000000000}
+
+Información de proceso:
+	Id. de proceso:		0x410
+	Nombre de proceso:		C:\Windows\System32\services.exe
+
+Información de red:
+	Nombre de estación de trabajo:	-
+	Dirección de red de origen:	-
+	Puerto de origen:		-
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		Advapi  
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:		0
+
+Este evento se genera cuando se crea una sesión de inicio. Lo genera el equipo al que se tuvo acceso.
+
+Los campos de firmante indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se realizó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Nuevo inicio de sesión indican la cuenta para la que se creó el nuevo inicio de sesión, es decir, aquella en la que se inició la sesión.
+
+Los campos de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+El campo de nivel de suplantación indica en qué medida un proceso en la sesión de inicio de sesión puede suplantar.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- GUID de inicio de sesión es un identificador único que se puede usar para correlacionar este evento con un evento KDC.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+02/06/2025 22:00,192.168.1.158,57693,02/06/2025,22:00:53,PC-1,AUDIT_SUCCESS,4624,Se,"inició sesión correctamente en una cuenta.
+
+Firmante:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Información de inicio de sesión:
+	Tipo de inicio de sesión:		5
+	Modo de administrador restringido:	-
+	Credential Guard remota:	-
+	Cuenta virtual:		No
+	Token elevado:		Sí
+
+Nivel de suplantación:		Suplantación
+
+Nuevo inicio de sesión:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		SYSTEM
+	Dominio de cuenta:		NT AUTHORITY
+	Id. de inicio de sesión:		0x3E7
+	Inicio de sesión vinculado:		0x0
+	Nombre de cuenta de red:	-
+	Dominio de cuenta de red:	-
+	GUID de inicio de sesión:		{00000000-0000-0000-0000-000000000000}
+
+Información de proceso:
+	Id. de proceso:		0x410
+	Nombre de proceso:		C:\Windows\System32\services.exe
+
+Información de red:
+	Nombre de estación de trabajo:	-
+	Dirección de red de origen:	-
+	Puerto de origen:		-
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		Advapi  
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:		0
+
+Este evento se genera cuando se crea una sesión de inicio. Lo genera el equipo al que se tuvo acceso.
+
+Los campos de firmante indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se realizó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Nuevo inicio de sesión indican la cuenta para la que se creó el nuevo inicio de sesión, es decir, aquella en la que se inició la sesión.
+
+Los campos de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+El campo de nivel de suplantación indica en qué medida un proceso en la sesión de inicio de sesión puede suplantar.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- GUID de inicio de sesión es un identificador único que se puede usar para correlacionar este evento con un evento KDC.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+02/06/2025 22:00,192.168.1.158,57693,02/06/2025,22:00:53,PC-1,AUDIT_SUCCESS,4624,Se,"inició sesión correctamente en una cuenta.
+
+Firmante:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Información de inicio de sesión:
+	Tipo de inicio de sesión:		5
+	Modo de administrador restringido:	-
+	Credential Guard remota:	-
+	Cuenta virtual:		No
+	Token elevado:		Sí
+
+Nivel de suplantación:		Suplantación
+
+Nuevo inicio de sesión:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		SYSTEM
+	Dominio de cuenta:		NT AUTHORITY
+	Id. de inicio de sesión:		0x3E7
+	Inicio de sesión vinculado:		0x0
+	Nombre de cuenta de red:	-
+	Dominio de cuenta de red:	-
+	GUID de inicio de sesión:		{00000000-0000-0000-0000-000000000000}
+
+Información de proceso:
+	Id. de proceso:		0x410
+	Nombre de proceso:		C:\Windows\System32\services.exe
+
+Información de red:
+	Nombre de estación de trabajo:	-
+	Dirección de red de origen:	-
+	Puerto de origen:		-
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		Advapi  
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:		0
+
+Este evento se genera cuando se crea una sesión de inicio. Lo genera el equipo al que se tuvo acceso.
+
+Los campos de firmante indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se realizó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Nuevo inicio de sesión indican la cuenta para la que se creó el nuevo inicio de sesión, es decir, aquella en la que se inició la sesión.
+
+Los campos de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+El campo de nivel de suplantación indica en qué medida un proceso en la sesión de inicio de sesión puede suplantar.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- GUID de inicio de sesión es un identificador único que se puede usar para correlacionar este evento con un evento KDC.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+02/06/2025 22:00,192.168.1.158,57693,02/06/2025,22:00:53,PC-1,AUDIT_SUCCESS,4624,Se,"inició sesión correctamente en una cuenta.
+
+Firmante:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Información de inicio de sesión:
+	Tipo de inicio de sesión:		5
+	Modo de administrador restringido:	-
+	Credential Guard remota:	-
+	Cuenta virtual:		No
+	Token elevado:		Sí
+
+Nivel de suplantación:		Suplantación
+
+Nuevo inicio de sesión:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		SYSTEM
+	Dominio de cuenta:		NT AUTHORITY
+	Id. de inicio de sesión:		0x3E7
+	Inicio de sesión vinculado:		0x0
+	Nombre de cuenta de red:	-
+	Dominio de cuenta de red:	-
+	GUID de inicio de sesión:		{00000000-0000-0000-0000-000000000000}
+
+Información de proceso:
+	Id. de proceso:		0x410
+	Nombre de proceso:		C:\Windows\System32\services.exe
+
+Información de red:
+	Nombre de estación de trabajo:	-
+	Dirección de red de origen:	-
+	Puerto de origen:		-
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		Advapi  
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:		0
+
+Este evento se genera cuando se crea una sesión de inicio. Lo genera el equipo al que se tuvo acceso.
+
+Los campos de firmante indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se realizó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Nuevo inicio de sesión indican la cuenta para la que se creó el nuevo inicio de sesión, es decir, aquella en la que se inició la sesión.
+
+Los campos de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+El campo de nivel de suplantación indica en qué medida un proceso en la sesión de inicio de sesión puede suplantar.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- GUID de inicio de sesión es un identificador único que se puede usar para correlacionar este evento con un evento KDC.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+02/06/2025 22:00,192.168.1.158,57693,02/06/2025,22:00:53,PC-1,AUDIT_SUCCESS,4624,Se,"inició sesión correctamente en una cuenta.
+
+Firmante:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Información de inicio de sesión:
+	Tipo de inicio de sesión:		5
+	Modo de administrador restringido:	-
+	Credential Guard remota:	-
+	Cuenta virtual:		No
+	Token elevado:		Sí
+
+Nivel de suplantación:		Suplantación
+
+Nuevo inicio de sesión:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		SYSTEM
+	Dominio de cuenta:		NT AUTHORITY
+	Id. de inicio de sesión:		0x3E7
+	Inicio de sesión vinculado:		0x0
+	Nombre de cuenta de red:	-
+	Dominio de cuenta de red:	-
+	GUID de inicio de sesión:		{00000000-0000-0000-0000-000000000000}
+
+Información de proceso:
+	Id. de proceso:		0x410
+	Nombre de proceso:		C:\Windows\System32\services.exe
+
+Información de red:
+	Nombre de estación de trabajo:	-
+	Dirección de red de origen:	-
+	Puerto de origen:		-
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		Advapi  
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:		0
+
+Este evento se genera cuando se crea una sesión de inicio. Lo genera el equipo al que se tuvo acceso.
+
+Los campos de firmante indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se realizó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Nuevo inicio de sesión indican la cuenta para la que se creó el nuevo inicio de sesión, es decir, aquella en la que se inició la sesión.
+
+Los campos de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+El campo de nivel de suplantación indica en qué medida un proceso en la sesión de inicio de sesión puede suplantar.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- GUID de inicio de sesión es un identificador único que se puede usar para correlacionar este evento con un evento KDC.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+02/06/2025 22:00,192.168.1.158,57693,02/06/2025,22:00:53,PC-1,AUDIT_SUCCESS,4624,Se,"inició sesión correctamente en una cuenta.
+
+Firmante:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Información de inicio de sesión:
+	Tipo de inicio de sesión:		5
+	Modo de administrador restringido:	-
+	Credential Guard remota:	-
+	Cuenta virtual:		No
+	Token elevado:		Sí
+
+Nivel de suplantación:		Suplantación
+
+Nuevo inicio de sesión:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		SYSTEM
+	Dominio de cuenta:		NT AUTHORITY
+	Id. de inicio de sesión:		0x3E7
+	Inicio de sesión vinculado:		0x0
+	Nombre de cuenta de red:	-
+	Dominio de cuenta de red:	-
+	GUID de inicio de sesión:		{00000000-0000-0000-0000-000000000000}
+
+Información de proceso:
+	Id. de proceso:		0x410
+	Nombre de proceso:		C:\Windows\System32\services.exe
+
+Información de red:
+	Nombre de estación de trabajo:	-
+	Dirección de red de origen:	-
+	Puerto de origen:		-
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		Advapi  
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:		0
+
+Este evento se genera cuando se crea una sesión de inicio. Lo genera el equipo al que se tuvo acceso.
+
+Los campos de firmante indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se realizó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Nuevo inicio de sesión indican la cuenta para la que se creó el nuevo inicio de sesión, es decir, aquella en la que se inició la sesión.
+
+Los campos de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+El campo de nivel de suplantación indica en qué medida un proceso en la sesión de inicio de sesión puede suplantar.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- GUID de inicio de sesión es un identificador único que se puede usar para correlacionar este evento con un evento KDC.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+02/06/2025 22:00,192.168.1.158,57693,02/06/2025,22:00:53,PC-1,AUDIT_SUCCESS,4624,Se,"inició sesión correctamente en una cuenta.
+
+Firmante:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Información de inicio de sesión:
+	Tipo de inicio de sesión:		5
+	Modo de administrador restringido:	-
+	Credential Guard remota:	-
+	Cuenta virtual:		No
+	Token elevado:		Sí
+
+Nivel de suplantación:		Suplantación
+
+Nuevo inicio de sesión:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		SYSTEM
+	Dominio de cuenta:		NT AUTHORITY
+	Id. de inicio de sesión:		0x3E7
+	Inicio de sesión vinculado:		0x0
+	Nombre de cuenta de red:	-
+	Dominio de cuenta de red:	-
+	GUID de inicio de sesión:		{00000000-0000-0000-0000-000000000000}
+
+Información de proceso:
+	Id. de proceso:		0x410
+	Nombre de proceso:		C:\Windows\System32\services.exe
+
+Información de red:
+	Nombre de estación de trabajo:	-
+	Dirección de red de origen:	-
+	Puerto de origen:		-
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		Advapi  
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:		0
+
+Este evento se genera cuando se crea una sesión de inicio. Lo genera el equipo al que se tuvo acceso.
+
+Los campos de firmante indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se realizó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Nuevo inicio de sesión indican la cuenta para la que se creó el nuevo inicio de sesión, es decir, aquella en la que se inició la sesión.
+
+Los campos de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+El campo de nivel de suplantación indica en qué medida un proceso en la sesión de inicio de sesión puede suplantar.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- GUID de inicio de sesión es un identificador único que se puede usar para correlacionar este evento con un evento KDC.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+02/06/2025 22:00,192.168.1.158,57693,02/06/2025,22:00:53,PC-1,AUDIT_SUCCESS,4624,Se,"inició sesión correctamente en una cuenta.
+
+Firmante:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Información de inicio de sesión:
+	Tipo de inicio de sesión:		5
+	Modo de administrador restringido:	-
+	Credential Guard remota:	-
+	Cuenta virtual:		No
+	Token elevado:		Sí
+
+Nivel de suplantación:		Suplantación
+
+Nuevo inicio de sesión:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		SYSTEM
+	Dominio de cuenta:		NT AUTHORITY
+	Id. de inicio de sesión:		0x3E7
+	Inicio de sesión vinculado:		0x0
+	Nombre de cuenta de red:	-
+	Dominio de cuenta de red:	-
+	GUID de inicio de sesión:		{00000000-0000-0000-0000-000000000000}
+
+Información de proceso:
+	Id. de proceso:		0x410
+	Nombre de proceso:		C:\Windows\System32\services.exe
+
+Información de red:
+	Nombre de estación de trabajo:	-
+	Dirección de red de origen:	-
+	Puerto de origen:		-
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		Advapi  
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:		0
+
+Este evento se genera cuando se crea una sesión de inicio. Lo genera el equipo al que se tuvo acceso.
+
+Los campos de firmante indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se realizó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Nuevo inicio de sesión indican la cuenta para la que se creó el nuevo inicio de sesión, es decir, aquella en la que se inició la sesión.
+
+Los campos de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+El campo de nivel de suplantación indica en qué medida un proceso en la sesión de inicio de sesión puede suplantar.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- GUID de inicio de sesión es un identificador único que se puede usar para correlacionar este evento con un evento KDC.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+02/06/2025 22:00,192.168.1.158,57693,02/06/2025,22:00:53,PC-1,AUDIT_SUCCESS,4624,Se,"inició sesión correctamente en una cuenta.
+
+Firmante:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Información de inicio de sesión:
+	Tipo de inicio de sesión:		5
+	Modo de administrador restringido:	-
+	Credential Guard remota:	-
+	Cuenta virtual:		No
+	Token elevado:		Sí
+
+Nivel de suplantación:		Suplantación
+
+Nuevo inicio de sesión:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		SYSTEM
+	Dominio de cuenta:		NT AUTHORITY
+	Id. de inicio de sesión:		0x3E7
+	Inicio de sesión vinculado:		0x0
+	Nombre de cuenta de red:	-
+	Dominio de cuenta de red:	-
+	GUID de inicio de sesión:		{00000000-0000-0000-0000-000000000000}
+
+Información de proceso:
+	Id. de proceso:		0x410
+	Nombre de proceso:		C:\Windows\System32\services.exe
+
+Información de red:
+	Nombre de estación de trabajo:	-
+	Dirección de red de origen:	-
+	Puerto de origen:		-
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		Advapi  
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:		0
+
+Este evento se genera cuando se crea una sesión de inicio. Lo genera el equipo al que se tuvo acceso.
+
+Los campos de firmante indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se realizó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Nuevo inicio de sesión indican la cuenta para la que se creó el nuevo inicio de sesión, es decir, aquella en la que se inició la sesión.
+
+Los campos de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+El campo de nivel de suplantación indica en qué medida un proceso en la sesión de inicio de sesión puede suplantar.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- GUID de inicio de sesión es un identificador único que se puede usar para correlacionar este evento con un evento KDC.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+02/06/2025 22:00,192.168.1.158,57693,02/06/2025,22:00:53,PC-1,AUDIT_SUCCESS,4624,Se,"inició sesión correctamente en una cuenta.
+
+Firmante:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Información de inicio de sesión:
+	Tipo de inicio de sesión:		5
+	Modo de administrador restringido:	-
+	Credential Guard remota:	-
+	Cuenta virtual:		No
+	Token elevado:		Sí
+
+Nivel de suplantación:		Suplantación
+
+Nuevo inicio de sesión:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		SYSTEM
+	Dominio de cuenta:		NT AUTHORITY
+	Id. de inicio de sesión:		0x3E7
+	Inicio de sesión vinculado:		0x0
+	Nombre de cuenta de red:	-
+	Dominio de cuenta de red:	-
+	GUID de inicio de sesión:		{00000000-0000-0000-0000-000000000000}
+
+Información de proceso:
+	Id. de proceso:		0x410
+	Nombre de proceso:		C:\Windows\System32\services.exe
+
+Información de red:
+	Nombre de estación de trabajo:	-
+	Dirección de red de origen:	-
+	Puerto de origen:		-
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		Advapi  
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:		0
+
+Este evento se genera cuando se crea una sesión de inicio. Lo genera el equipo al que se tuvo acceso.
+
+Los campos de firmante indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se realizó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Nuevo inicio de sesión indican la cuenta para la que se creó el nuevo inicio de sesión, es decir, aquella en la que se inició la sesión.
+
+Los campos de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+El campo de nivel de suplantación indica en qué medida un proceso en la sesión de inicio de sesión puede suplantar.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- GUID de inicio de sesión es un identificador único que se puede usar para correlacionar este evento con un evento KDC.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+03/06/2025 22:00,192.168.1.159,57693,02/06/2025,22:00:53,PC-2,AUDIT_SUCCESS,4672,Se,"asignaron privilegios especiales a un nuevo inicio de sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		SYSTEM
+	Dominio de cuenta:		NT AUTHORITY
+	Id. de inicio de sesión:		0x3E7
+
+Privilegios:		SeAssignPrimaryTokenPrivilege
+			SeTcbPrivilege
+			SeSecurityPrivilege
+			SeTakeOwnershipPrivilege
+			SeLoadDriverPrivilege
+			SeBackupPrivilege
+			SeRestorePrivilege
+			SeDebugPrivilege
+			SeAuditPrivilege
+			SeSystemEnvironmentPrivilege
+			SeImpersonatePrivilege
+			SeDelegateSessionUserImpersonatePrivilege",
+04/06/2025 22:00,192.168.1.160,57693,02/06/2025,22:00:53,PC-3,AUDIT_SUCCESS,4798,Se,"enumeró la pertenencia a grupos locales de un usuario.
+
+Firmante:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Usuario:
+	Id. de seguridad:		S-1-5-21-4203469081-4129680180-712026957-1001
+	Nombre de cuenta:		Principal
+	Dominio de cuenta:		PC
+
+Información de proceso:
+	Id. de proceso:		0x4a9c
+	Nombre de proceso:		C:\Windows\System32\LogonUI.exe",
+05/06/2025 22:00,192.168.1.161,57693,02/06/2025,22:00:53,PC-4,AUDIT_SUCCESS,4624,Se,"inició sesión correctamente en una cuenta.
+
+Firmante:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Información de inicio de sesión:
+	Tipo de inicio de sesión:		5
+	Modo de administrador restringido:	-
+	Credential Guard remota:	-
+	Cuenta virtual:		No
+	Token elevado:		Sí
+
+Nivel de suplantación:		Suplantación
+
+Nuevo inicio de sesión:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		SYSTEM
+	Dominio de cuenta:		NT AUTHORITY
+	Id. de inicio de sesión:		0x3E7
+	Inicio de sesión vinculado:		0x0
+	Nombre de cuenta de red:	-
+	Dominio de cuenta de red:	-
+	GUID de inicio de sesión:		{00000000-0000-0000-0000-000000000000}
+
+Información de proceso:
+	Id. de proceso:		0x410
+	Nombre de proceso:		C:\Windows\System32\services.exe
+
+Información de red:
+	Nombre de estación de trabajo:	-
+	Dirección de red de origen:	-
+	Puerto de origen:		-
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		Advapi  
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:		0
+
+Este evento se genera cuando se crea una sesión de inicio. Lo genera el equipo al que se tuvo acceso.
+
+Los campos de firmante indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se realizó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Nuevo inicio de sesión indican la cuenta para la que se creó el nuevo inicio de sesión, es decir, aquella en la que se inició la sesión.
+
+Los campos de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+El campo de nivel de suplantación indica en qué medida un proceso en la sesión de inicio de sesión puede suplantar.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- GUID de inicio de sesión es un identificador único que se puede usar para correlacionar este evento con un evento KDC.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",
+06/06/2025 22:00,192.168.1.162,57693,02/06/2025,22:00:53,PC-5,AUDIT_SUCCESS,4672,Se,"asignaron privilegios especiales a un nuevo inicio de sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		SYSTEM
+	Dominio de cuenta:		NT AUTHORITY
+	Id. de inicio de sesión:		0x3E7
+
+Privilegios:		SeAssignPrimaryTokenPrivilege
+			SeTcbPrivilege
+			SeSecurityPrivilege
+			SeTakeOwnershipPrivilege
+			SeLoadDriverPrivilege
+			SeBackupPrivilege
+			SeRestorePrivilege
+			SeDebugPrivilege
+			SeAuditPrivilege
+			SeSystemEnvironmentPrivilege
+			SeImpersonatePrivilege
+			SeDelegateSessionUserImpersonatePrivilege",
+07/06/2025 22:00,192.168.1.163,57693,02/06/2025,22:00:55,PC-6,AUDIT_FAILURE,4625,Solucionado,"de una cuenta al iniciar sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Tipo de inicio de sesión:			2
+
+Cuenta con error de inicio de sesión: 
+	Id. de seguridad:		S-1-0-0
+	Nombre de cuenta:		Principal
+	Dominio de cuenta:		PC
+
+Información de error:
+	Motivo del error:		Nombre de usuario desconocido o contraseña incorrecta
+	Estado:			0xC000006D
+	Subestado:		0xC000006A
+
+Información de proceso:
+	Id. de proceso del autor de la llamada:	0x78c
+	Nombre de proceso del autor de la llamada:	C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	PC
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:	0
+
+Este evento se genera cuando se produce un error en una solicitud de inicio de sesión. Lo genera el equipo al que se intentó tener acceso.
+
+Los campos de sujeto indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se solicitó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Información de proceso indican la cuenta y el proceso en el sistema que solicitó el inicio de sesión.
+
+Los campos Información de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",
+08/06/2025 22:00,192.168.1.164,57693,02/06/2025,22:00:57,PC-7,AUDIT_FAILURE,4625,Solucionado,"de una cuenta al iniciar sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Tipo de inicio de sesión:			2
+
+Cuenta con error de inicio de sesión: 
+	Id. de seguridad:		S-1-0-0
+	Nombre de cuenta:		Principal
+	Dominio de cuenta:		PC
+
+Información de error:
+	Motivo del error:		Nombre de usuario desconocido o contraseña incorrecta
+	Estado:			0xC000006D
+	Subestado:		0xC000006A
+
+Información de proceso:
+	Id. de proceso del autor de la llamada:	0x78c
+	Nombre de proceso del autor de la llamada:	C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	PC
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:	0
+
+Este evento se genera cuando se produce un error en una solicitud de inicio de sesión. Lo genera el equipo al que se intentó tener acceso.
+
+Los campos de sujeto indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se solicitó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Información de proceso indican la cuenta y el proceso en el sistema que solicitó el inicio de sesión.
+
+Los campos Información de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",
+09/06/2025 22:00,192.168.1.165,57693,02/06/2025,22:00:58,PC-8,AUDIT_FAILURE,4625,Solucionado,"de una cuenta al iniciar sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Tipo de inicio de sesión:			2
+
+Cuenta con error de inicio de sesión: 
+	Id. de seguridad:		S-1-0-0
+	Nombre de cuenta:		Principal
+	Dominio de cuenta:		PC
+
+Información de error:
+	Motivo del error:		Nombre de usuario desconocido o contraseña incorrecta
+	Estado:			0xC000006D
+	Subestado:		0xC000006A
+
+Información de proceso:
+	Id. de proceso del autor de la llamada:	0x78c
+	Nombre de proceso del autor de la llamada:	C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	PC
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:	0
+
+Este evento se genera cuando se produce un error en una solicitud de inicio de sesión. Lo genera el equipo al que se intentó tener acceso.
+
+Los campos de sujeto indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se solicitó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Información de proceso indican la cuenta y el proceso en el sistema que solicitó el inicio de sesión.
+
+Los campos Información de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",
+10/06/2025 22:00,192.168.1.166,57693,02/06/2025,22:01:02,PC-9,AUDIT_FAILURE,4625,Solucionado,"de una cuenta al iniciar sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Tipo de inicio de sesión:			2
+
+Cuenta con error de inicio de sesión: 
+	Id. de seguridad:		S-1-0-0
+	Nombre de cuenta:		Principal
+	Dominio de cuenta:		PC
+
+Información de error:
+	Motivo del error:		Nombre de usuario desconocido o contraseña incorrecta
+	Estado:			0xC000006D
+	Subestado:		0xC000006A
+
+Información de proceso:
+	Id. de proceso del autor de la llamada:	0x78c
+	Nombre de proceso del autor de la llamada:	C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	PC
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:	0
+
+Este evento se genera cuando se produce un error en una solicitud de inicio de sesión. Lo genera el equipo al que se intentó tener acceso.
+
+Los campos de sujeto indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se solicitó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Información de proceso indican la cuenta y el proceso en el sistema que solicitó el inicio de sesión.
+
+Los campos Información de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",
+11/06/2025 22:00,192.168.1.167,57693,02/06/2025,22:01:05,PC-10,AUDIT_SUCCESS,4798,Se,"enumeró la pertenencia a grupos locales de un usuario.
+
+Firmante:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Usuario:
+	Id. de seguridad:		S-1-5-21-4203469081-4129680180-712026957-1001
+	Nombre de cuenta:		Principal
+	Dominio de cuenta:		PC
+
+Información de proceso:
+	Id. de proceso:		0x424
+	Nombre de proceso:		C:\Windows\System32\lsass.exe",
+12/06/2025 22:00,192.168.1.168,57693,02/06/2025,22:01:05,PC-11,AUDIT_SUCCESS,4648,Se,"intentó iniciar sesión con credenciales explícitas.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+	GUID de inicio de sesión:		{00000000-0000-0000-0000-000000000000}
+
+Cuenta cuyas credenciales se usaron:
+	Nombre de cuenta:		Principal
+	Dominio de cuenta:		PC
+	GUID de inicio de sesión:		{00000000-0000-0000-0000-000000000000}
+
+Servidor de destino:
+	Nombre de servidor de destino:	localhost
+	Información adicional:	localhost
+
+Información de proceso:
+	Id. de proceso:	0x78c
+	Nombre de proceso:		C:\Windows\System32\svchost.exe
+
+Información de red:
+	Dirección de red:	127.0.0.1
+	Puerto:			0
+
+Este evento se genera cuando un proceso intenta iniciar sesión en una cuenta especificando explícitamente las credenciales de la cuenta. Suele producirse en configuraciones de tipo de lote como tareas programadas, o cuando se usa el comando RUNAS.",
+13/06/2025 22:00,192.168.1.169,57693,02/06/2025,22:01:05,PC-12,AUDIT_SUCCESS,4624,Se,"inició sesión correctamente en una cuenta.
+
+Firmante:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Información de inicio de sesión:
+	Tipo de inicio de sesión:		2
+	Modo de administrador restringido:	-
+	Credential Guard remota:	-
+	Cuenta virtual:		No
+	Token elevado:		Sí
+
+Nivel de suplantación:		Suplantación
+
+Nuevo inicio de sesión:
+	Id. de seguridad:		S-1-5-21-4203469081-4129680180-712026957-1001
+	Nombre de cuenta:		Principal
+	Dominio de cuenta:		PC
+	Id. de inicio de sesión:		0x4E602801
+	Inicio de sesión vinculado:		0x4E60283B
+	Nombre de cuenta de red:	-
+	Dominio de cuenta de red:	-
+	GUID de inicio de sesión:		{00000000-0000-0000-0000-000000000000}
+
+Información de proceso:
+	Id. de proceso:		0x78c
+	Nombre de proceso:		C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	PC
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:		0
+
+Este evento se genera cuando se crea una sesión de inicio. Lo genera el equipo al que se tuvo acceso.
+
+Los campos de firmante indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se realizó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Nuevo inicio de sesión indican la cuenta para la que se creó el nuevo inicio de sesión, es decir, aquella en la que se inició la sesión.
+
+Los campos de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+El campo de nivel de suplantación indica en qué medida un proceso en la sesión de inicio de sesión puede suplantar.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- GUID de inicio de sesión es un identificador único que se puede usar para correlacionar este evento con un evento KDC.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+14/06/2025 22:00,192.168.1.170,57693,02/06/2025,22:01:05,PC-13,AUDIT_SUCCESS,4624,Se,"inició sesión correctamente en una cuenta.
+
+Firmante:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		PC$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Información de inicio de sesión:
+	Tipo de inicio de sesión:		2
+	Modo de administrador restringido:	-
+	Credential Guard remota:	-
+	Cuenta virtual:		No
+	Token elevado:		No
+
+Nivel de suplantación:		Suplantación
+
+Nuevo inicio de sesión:
+	Id. de seguridad:		S-1-5-21-4203469081-4129680180-712026957-1001
+	Nombre de cuenta:		Principal
+	Dominio de cuenta:		PC
+	Id. de inicio de sesión:		0x4E60283B
+	Inicio de sesión vinculado:		0x4E602801
+	Nombre de cuenta de red:	-
+	Dominio de cuenta de red:	-
+	GUID de inicio de sesión:		{00000000-0000-0000-0000-000000000000}
+
+Información de proceso:
+	Id. de proceso:		0x78c
+	Nombre de proceso:		C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	PC
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:		0
+
+Este evento se genera cuando se crea una sesión de inicio. Lo genera el equipo al que se tuvo acceso.
+
+Los campos de firmante indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se realizó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Nuevo inicio de sesión indican la cuenta para la que se creó el nuevo inicio de sesión, es decir, aquella en la que se inició la sesión.
+
+Los campos de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+El campo de nivel de suplantación indica en qué medida un proceso en la sesión de inicio de sesión puede suplantar.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- GUID de inicio de sesión es un identificador único que se puede usar para correlacionar este evento con un evento KDC.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+15/06/2025 22:00,192.168.1.171,57693,02/06/2025,22:01:05,PC-14,AUDIT_SUCCESS,4672,Se,"asignaron privilegios especiales a un nuevo inicio de sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-21-4203469081-4129680180-712026957-1001
+	Nombre de cuenta:		Principal
+	Dominio de cuenta:		PC
+	Id. de inicio de sesión:		0x4E602801
+
+Privilegios:		SeSecurityPrivilege
+			SeTakeOwnershipPrivilege
+			SeLoadDriverPrivilege
+			SeBackupPrivilege
+			SeRestorePrivilege
+			SeDebugPrivilege
+			SeSystemEnvironmentPrivilege
+			SeImpersonatePrivilege
+			SeDelegateSessionUserImpersonatePrivilege",
+16/06/2025 22:00,192.168.1.172,57693,02/06/2025,22:01:05,PC-15,AUDIT_SUCCESS,4634,Se,"cerró sesión en una cuenta.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-21-4203469081-4129680180-712026957-1001
+	Nombre de cuenta:		Principal
+	Dominio de cuenta:		PC
+	Id. de inicio de sesión:		0x4E60283B
+
+Tipo de inicio de sesión:			2
+
+Este evento se genera cuando se destruye una sesión de inicio. Puede estar correlacionado de manera positiva con un evento de inicio de sesión mediante el valor Id. de inicio de sesión. Los id. de inicio de sesión solo son únicos entre reinicios en el mismo equipo.",
+17/06/2025 22:00,192.168.1.173,57693,02/06/2025,22:01:05,PC-16,AUDIT_SUCCESS,4634,Se,"cerró sesión en una cuenta.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-21-4203469081-4129680180-712026957-1001
+	Nombre de cuenta:		Principal
+	Dominio de cuenta:		PC
+	Id. de inicio de sesión:		0x4E602801
+
+Tipo de inicio de sesión:			2
+
+Este evento se genera cuando se destruye una sesión de inicio. Puede estar correlacionado de manera positiva con un evento de inicio de sesión mediante el valor Id. de inicio de sesión. Los id. de inicio de sesión solo son únicos entre reinicios en el mismo equipo.",
+18/06/2025 22:00,192.168.1.40,62517,03/06/2025,06:01:16,TEST,AUDIT_FAILURE,4625,Solucionado,"de una cuenta al iniciar sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		WIN-RJKU0D03DVA$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Tipo de inicio de sesión:			7
+
+Cuenta con error de inicio de sesión: 
+	Id. de seguridad:		S-1-0-0
+	Nombre de cuenta:		Administrador
+	Dominio de cuenta:		WIN-RJKU0D03DVA
+
+Información de error:
+	Motivo del error:		Nombre de usuario desconocido o contraseña incorrecta
+	Estado:			0xC000006D
+	Subestado:		0xC000006A
+
+Información de proceso:
+	Id. de proceso del autor de la llamada:	0x7e4
+	Nombre de proceso del autor de la llamada:	C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	WIN-RJKU0D03DVA
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:	0
+
+Este evento se genera cuando se produce un error en una solicitud de inicio de sesión. Lo genera el equipo al que se intentó tener acceso.
+
+Los campos de sujeto indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se solicitó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Información de proceso indican la cuenta y el proceso en el sistema que solicitó el inicio de sesión.
+
+Los campos Información de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+19/06/2025 22:00,192.168.1.40,62517,03/06/2025,06:01:17,TEST,AUDIT_FAILURE,4625,Solucionado,"de una cuenta al iniciar sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		WIN-RJKU0D03DVA$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Tipo de inicio de sesión:			7
+
+Cuenta con error de inicio de sesión: 
+	Id. de seguridad:		S-1-0-0
+	Nombre de cuenta:		Administrador
+	Dominio de cuenta:		WIN-RJKU0D03DVA
+
+Información de error:
+	Motivo del error:		Nombre de usuario desconocido o contraseña incorrecta
+	Estado:			0xC000006D
+	Subestado:		0xC000006A
+
+Información de proceso:
+	Id. de proceso del autor de la llamada:	0x7e4
+	Nombre de proceso del autor de la llamada:	C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	WIN-RJKU0D03DVA
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:	0
+
+Este evento se genera cuando se produce un error en una solicitud de inicio de sesión. Lo genera el equipo al que se intentó tener acceso.
+
+Los campos de sujeto indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se solicitó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Información de proceso indican la cuenta y el proceso en el sistema que solicitó el inicio de sesión.
+
+Los campos Información de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+20/06/2025 22:00,192.168.1.40,62517,03/06/2025,06:01:19,TEST,AUDIT_FAILURE,4625,Solucionado,"de una cuenta al iniciar sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		WIN-RJKU0D03DVA$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Tipo de inicio de sesión:			7
+
+Cuenta con error de inicio de sesión: 
+	Id. de seguridad:		S-1-0-0
+	Nombre de cuenta:		Administrador
+	Dominio de cuenta:		WIN-RJKU0D03DVA
+
+Información de error:
+	Motivo del error:		Nombre de usuario desconocido o contraseña incorrecta
+	Estado:			0xC000006D
+	Subestado:		0xC000006A
+
+Información de proceso:
+	Id. de proceso del autor de la llamada:	0x7e4
+	Nombre de proceso del autor de la llamada:	C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	WIN-RJKU0D03DVA
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:	0
+
+Este evento se genera cuando se produce un error en una solicitud de inicio de sesión. Lo genera el equipo al que se intentó tener acceso.
+
+Los campos de sujeto indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se solicitó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Información de proceso indican la cuenta y el proceso en el sistema que solicitó el inicio de sesión.
+
+Los campos Información de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+21/06/2025 22:00,192.168.1.40,62517,03/06/2025,06:01:19,TEST,AUDIT_FAILURE,4625,Solucionado,"de una cuenta al iniciar sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		WIN-RJKU0D03DVA$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Tipo de inicio de sesión:			7
+
+Cuenta con error de inicio de sesión: 
+	Id. de seguridad:		S-1-0-0
+	Nombre de cuenta:		Administrador
+	Dominio de cuenta:		WIN-RJKU0D03DVA
+
+Información de error:
+	Motivo del error:		Nombre de usuario desconocido o contraseña incorrecta
+	Estado:			0xC000006D
+	Subestado:		0xC000006A
+
+Información de proceso:
+	Id. de proceso del autor de la llamada:	0x7e4
+	Nombre de proceso del autor de la llamada:	C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	WIN-RJKU0D03DVA
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:	0
+
+Este evento se genera cuando se produce un error en una solicitud de inicio de sesión. Lo genera el equipo al que se intentó tener acceso.
+
+Los campos de sujeto indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se solicitó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Información de proceso indican la cuenta y el proceso en el sistema que solicitó el inicio de sesión.
+
+Los campos Información de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+22/06/2025 22:00,192.168.1.40,62517,03/06/2025,06:01:19,TEST,AUDIT_FAILURE,4625,Solucionado,"de una cuenta al iniciar sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		WIN-RJKU0D03DVA$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Tipo de inicio de sesión:			7
+
+Cuenta con error de inicio de sesión: 
+	Id. de seguridad:		S-1-0-0
+	Nombre de cuenta:		Administrador
+	Dominio de cuenta:		WIN-RJKU0D03DVA
+
+Información de error:
+	Motivo del error:		Nombre de usuario desconocido o contraseña incorrecta
+	Estado:			0xC000006D
+	Subestado:		0xC000006A
+
+Información de proceso:
+	Id. de proceso del autor de la llamada:	0x7e4
+	Nombre de proceso del autor de la llamada:	C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	WIN-RJKU0D03DVA
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:	0
+
+Este evento se genera cuando se produce un error en una solicitud de inicio de sesión. Lo genera el equipo al que se intentó tener acceso.
+
+Los campos de sujeto indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se solicitó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Información de proceso indican la cuenta y el proceso en el sistema que solicitó el inicio de sesión.
+
+Los campos Información de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+23/06/2025 22:00,192.168.1.40,62517,03/06/2025,06:01:19,TEST,AUDIT_FAILURE,4625,Solucionado,"de una cuenta al iniciar sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		WIN-RJKU0D03DVA$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Tipo de inicio de sesión:			7
+
+Cuenta con error de inicio de sesión: 
+	Id. de seguridad:		S-1-0-0
+	Nombre de cuenta:		Administrador
+	Dominio de cuenta:		WIN-RJKU0D03DVA
+
+Información de error:
+	Motivo del error:		Nombre de usuario desconocido o contraseña incorrecta
+	Estado:			0xC000006D
+	Subestado:		0xC000006A
+
+Información de proceso:
+	Id. de proceso del autor de la llamada:	0x7e4
+	Nombre de proceso del autor de la llamada:	C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	WIN-RJKU0D03DVA
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:	0
+
+Este evento se genera cuando se produce un error en una solicitud de inicio de sesión. Lo genera el equipo al que se intentó tener acceso.
+
+Los campos de sujeto indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se solicitó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Información de proceso indican la cuenta y el proceso en el sistema que solicitó el inicio de sesión.
+
+Los campos Información de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+24/06/2025 22:00,192.168.1.40,62517,03/06/2025,06:01:19,TEST,AUDIT_FAILURE,4625,Solucionado,"de una cuenta al iniciar sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		WIN-RJKU0D03DVA$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Tipo de inicio de sesión:			7
+
+Cuenta con error de inicio de sesión: 
+	Id. de seguridad:		S-1-0-0
+	Nombre de cuenta:		Administrador
+	Dominio de cuenta:		WIN-RJKU0D03DVA
+
+Información de error:
+	Motivo del error:		Nombre de usuario desconocido o contraseña incorrecta
+	Estado:			0xC000006D
+	Subestado:		0xC000006A
+
+Información de proceso:
+	Id. de proceso del autor de la llamada:	0x7e4
+	Nombre de proceso del autor de la llamada:	C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	WIN-RJKU0D03DVA
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:	0
+
+Este evento se genera cuando se produce un error en una solicitud de inicio de sesión. Lo genera el equipo al que se intentó tener acceso.
+
+Los campos de sujeto indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se solicitó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Información de proceso indican la cuenta y el proceso en el sistema que solicitó el inicio de sesión.
+
+Los campos Información de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+25/06/2025 22:00,192.168.1.40,62517,03/06/2025,06:01:19,TEST,AUDIT_FAILURE,4625,Solucionado,"de una cuenta al iniciar sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		WIN-RJKU0D03DVA$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Tipo de inicio de sesión:			7
+
+Cuenta con error de inicio de sesión: 
+	Id. de seguridad:		S-1-0-0
+	Nombre de cuenta:		Administrador
+	Dominio de cuenta:		WIN-RJKU0D03DVA
+
+Información de error:
+	Motivo del error:		Nombre de usuario desconocido o contraseña incorrecta
+	Estado:			0xC000006D
+	Subestado:		0xC000006A
+
+Información de proceso:
+	Id. de proceso del autor de la llamada:	0x7e4
+	Nombre de proceso del autor de la llamada:	C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	WIN-RJKU0D03DVA
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:	0
+
+Este evento se genera cuando se produce un error en una solicitud de inicio de sesión. Lo genera el equipo al que se intentó tener acceso.
+
+Los campos de sujeto indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se solicitó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Información de proceso indican la cuenta y el proceso en el sistema que solicitó el inicio de sesión.
+
+Los campos Información de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado
+26/06/2025 22:00,192.168.1.40,62517,03/06/2025,06:01:19,TEST,AUDIT_FAILURE,4625,Solucionado,"de una cuenta al iniciar sesión.
+
+Sujeto:
+	Id. de seguridad:		S-1-5-18
+	Nombre de cuenta:		WIN-RJKU0D03DVA$
+	Dominio de cuenta:		WORKGROUP
+	Id. de inicio de sesión:		0x3E7
+
+Tipo de inicio de sesión:			7
+
+Cuenta con error de inicio de sesión: 
+	Id. de seguridad:		S-1-0-0
+	Nombre de cuenta:		Administrador
+	Dominio de cuenta:		WIN-RJKU0D03DVA
+
+Información de error:
+	Motivo del error:		Nombre de usuario desconocido o contraseña incorrecta
+	Estado:			0xC000006D
+	Subestado:		0xC000006A
+
+Información de proceso:
+	Id. de proceso del autor de la llamada:	0x7e4
+	Nombre de proceso del autor de la llamada:	C:\Windows\System32\svchost.exe
+
+Información de red:
+	Nombre de estación de trabajo:	WIN-RJKU0D03DVA
+	Dirección de red de origen:	127.0.0.1
+	Puerto de origen:		0
+
+Información de autenticación detallada:
+	Proceso de inicio de sesión:		User32 
+	Paquete de autenticación:	Negotiate
+	Servicios transitados:	-
+	Nombre de paquete (solo NTLM):	-
+	Longitud de clave:	0
+
+Este evento se genera cuando se produce un error en una solicitud de inicio de sesión. Lo genera el equipo al que se intentó tener acceso.
+
+Los campos de sujeto indican la cuenta del sistema local que solicitó el inicio de sesión. Suele ser un servicio como el servicio de servidor o un proceso local como Winlogon.exe o Services.exe.
+
+El campo Tipo de inicio de sesión indica la clase de inicio de sesión que se solicitó. Los tipos más comunes son 2 (interactivo) y 3 (red).
+
+Los campos Información de proceso indican la cuenta y el proceso en el sistema que solicitó el inicio de sesión.
+
+Los campos Información de red indican dónde se originó una solicitud de inicio de sesión remota. Nombre de estación de trabajo no está siempre disponible y se puede dejar en blanco en algunos casos.
+
+Los campos de información de autenticación proporcionan información detallada sobre esta solicitud de inicio de sesión específica.
+	- Servicios transitados indica los servicios intermedios que participaron en esta solicitud de inicio de sesión.
+	- Nombre de paquete indica el subprotocolo que se usó entre los protocolos NTLM.
+	- Longitud de clave indica la longitud de la clave de sesión generada. Será 0 si no se solicitó una clave de sesión.",Solucionado

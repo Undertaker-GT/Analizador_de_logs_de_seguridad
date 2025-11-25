@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Biblioteca Linux PRI Codes</title>
+  <link rel="stylesheet" href="/static/css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <header class="main-header">
+    <h1>📚 Biblioteca de Logs Linux (PRI Codes)</h1>
+  </header>
+
+  <div class="biblioteca-container">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="consulta">🔢 Consulta PRI</button>
+      <button class="tab-btn" data-tab="facilities">🗂️ Facilities</button>
+      <button class="tab-btn" data-tab="severities">⚡ Severities</button>
+      <button class="tab-btn" data-tab="playbook">🧭 Playbook</button>
+    </div>
+
+    <!-- Consulta PRI -->
+    <div id="consulta" class="tab-content active">
+      <h2>Consulta de Códigos PRI</h2>
+      <input type="number" id="codigo" class="biblioteca-input" min="0" max="191" placeholder="Ejemplo: 85">
+      <button class="biblioteca-btn" onclick="calcular()">Consultar</button>
+      <div id="resultado" class="resultado">
+        <div class="card" id="facilityCard">
+          <h3><i class="fa-solid fa-server"></i> Facility</h3>
+          <p><strong>Código:</strong> <span id="facility"></span></p>
+          <p class="desc" id="facilityDesc"></p>
+        </div>
+        <div class="card" id="severityCard">
+          <h3 id="severityTitle"></h3>
+          <p><strong>Código:</strong> <span id="severity"></span></p>
+          <p class="desc" id="severityDesc"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Facilities -->
+    <div id="facilities" class="tab-content">
+      <h2>Glosario de Facilities (0–23)</h2>
+      <div id="facilitiesList"></div>
+    </div>
+
+    <!-- Severities -->
+    <div id="severities" class="tab-content">
+      <h2>Glosario de Severities (0–7)</h2>
+      <div id="severitiesList"></div>
+    </div>
+
+    <!-- Playbook -->
+    <div id="playbook" class="tab-content">
+      <h2>🧭 Playbook de Acción</h2>
+      <div class="card">
+        <h3>🚨 Incidentes críticos</h3>
+        <p class="desc">Cuando un log con severidad <strong>0–2</strong> (emerg, alert, crit) aparece, actúa de inmediato:  
+        - Notifica al equipo.  
+        - Escala si es kernel panic o caída de base de datos.  
+        - Documenta el incidente.</p>
+      </div>
+      <div class="card">
+        <h3>🔒 Seguridad</h3>
+        <p class="desc">Monitorea facilities <strong>auth</strong>, <strong>authpriv</strong>, <strong>security</strong>.  
+        Busca patrones como múltiples intentos fallidos de login.  
+        👉 Usa <strong>Fail2ban</strong> o un SIEM para bloquear y alertar.</p>
+      </div>
+      <div class="card">
+        <h3>📊 Mantenimiento</h3>
+        <p class="desc">Automatiza rotación de logs (<code>logrotate</code>).  
+        Centraliza en <strong>rsyslog</strong> o <strong>syslog-ng</strong>.  
+        Revisa <strong>cron</strong> y <strong>daemon</strong> para detectar fallos recurrentes.</p>
+      </div>
+      <div class="card">
+        <h3>🛠️ Diagnóstico rápido</h3>
+        <p class="desc">1. Identifica facility + severity.  
+        2. Busca correlación con otros eventos.  
+        3. Valida si hay impacto en usuarios o servicios.  
+        4. Prioriza respuesta según severidad.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const facilities = {
+      0:{facility:"kern",desc:"Registra mensajes del kernel. Incluye fallos de hardware (discos, RAM), errores de drivers y eventos críticos como kernel panic. Ejemplo: 'kernel: CPU0: Machine Check Exception'. 👉 Recomendaciones: alertas inmediatas, monitoreo de hardware, redundancia de servidores."},
+      1:{facility:"user",desc:"Procesos de usuario. Ejemplos: errores en aplicaciones, cierres inesperados de programas, fallos en scripts. 👉 Buenas prácticas: mantener logging detallado de apps personalizadas, integrar con syslog para correlación."},
+      2:{facility:"mail",desc:"Logs de correo electrónico (SMTP, IMAP). Ejemplo: 'postfix/smtp[1234]: connect to ... timed out'. 👉 Riesgos: SPAM, fallos en la entrega, intentos de phishing. Acciones: monitorear colas de correo y rechazos."},
+      3:{facility:"daemon",desc:"Demonios del sistema (sshd, systemd, ntpd, apache, etc.). Ejemplo: 'sshd[2031]: Failed password for root from 192.168.1.50 port 22'. 👉 Riesgos: ataques de fuerza bruta, caídas de servicios. Acciones: dashboards dedicados, Fail2ban."},
+      4:{facility:"auth",desc:"Logs de autenticación: login, sudo, SSH. Ejemplo: 'su: Authentication failure'. 👉 Riesgos: accesos no autorizados. Acciones: correlacionar con intentos de login fallidos, alertas tempranas."},
+      5:{facility:"syslog",desc:"Mensajes internos del servicio syslog. Ejemplo: 'syslogd: restart'. 👉 Uso: depuración de la infraestructura de logging."},
+      6:{facility:"lpr",desc:"Sistema de impresión. Ejemplo: 'lpd: printer offline'. 👉 En oficinas: puede generar saturación de tickets. Acción: monitoreo preventivo de colas de impresión."},
+      7:{facility:"news",desc:"USENET, obsoleto en sistemas modernos. Valor histórico. 👉 Acción: generalmente ignorar salvo en entornos antiguos."},
+      8:{facility:"uucp",desc:"Unix-to-Unix Copy Protocol, obsoleto. Ejemplo: 'uucico: call failed'. 👉 Acción: documentar si aparece; migrar servicios antiguos."},
+      9:{facility:"cron",desc:"Tareas programadas. Ejemplo: 'CRON[1234]: (root) CMD (/backup.sh)'. 👉 Riesgos: fallos en backups, scripts de mantenimiento no ejecutados. Acción: auditar tareas críticas."},
+      10:{facility:"authpriv",desc:"Autenticación privada (sudo, PAM). Ejemplo: 'sudo: pam_unix(sudo:auth): authentication failure'. 👉 Riesgos: datos sensibles. Acciones: proteger con ACLs, acceso restringido."},
+      11:{facility:"ftp",desc:"Logs de servidores FTP. Ejemplo: 'ftp: login failed for user anonymous'. 👉 Riesgos: exfiltración de datos. Acciones: deshabilitar FTP si no es necesario, usar SFTP."},
+      12:{facility:"ntp",desc:"Logs de sincronización de tiempo. Ejemplo: 'ntpd: no servers reachable'. 👉 Riesgos: desincronización de logs, problemas en auditorías. Acción: validar servidores NTP externos."},
+      13:{facility:"security",desc:"Auditoría de seguridad (auditd). Ejemplo: 'audit: user root executed /bin/cat'. 👉 Riesgos: escalamiento de privilegios. Acciones: SIEM, correlación de eventos sospechosos."},
+      14:{facility:"console",desc:"Mensajes directos a consola. Ejemplo: 'console: critical system error'. 👉 Uso: alertas inmediatas al administrador en pantalla."},
+      15:{facility:"cron2",desc:"Alternativa a cron, rara vez usada. 👉 Acción: documentar si se encuentra en sistemas antiguos."},
+      16:{facility:"local0",desc:"Uso personalizado. Ejemplo: 'app1: error connecting DB'. 👉 Recomendación: separar logs de apps propias aquí para claridad."},
+      17:{facility:"local1",desc:"Uso personalizado."},
+      18:{facility:"local2",desc:"Uso personalizado."},
+      19:{facility:"local3",desc:"Uso personalizado."},
+      20:{facility:"local4",desc:"Uso personalizado."},
+      21:{facility:"local5",desc:"Uso personalizado."},
+      22:{facility:"local6",desc:"Uso personalizado."},
+      23:{facility:"local7",desc:"Uso personalizado, a menudo para logs de arranque o red."}
+    };
+
+    const severities = {
+      0:{severitie:"emerg",desc:"⚠️ Emergencia total: el sistema es inutilizable. Ejemplo: 'kernel panic – not syncing: Attempted to kill init!'. 👉 Acción: reinicio inmediato, diagnóstico de hardware/software, activar plan de contingencia."},
+      1:{severitie:"alert",desc:"⚠️ Alerta grave: acción inmediata requerida. Ejemplo: 'disk failure imminent'. 👉 Acción: reemplazo urgente de hardware, escalamiento al equipo de infraestructura."},
+      2:{severitie:"crit",desc:"⚠️ Crítico: fallo grave que puede detener servicios. Ejemplo: 'mysql: InnoDB corruption detected'. 👉 Acción: restaurar de backups, activar failover."},
+      3:{severitie:"err",desc:"👁️ Error: fallos comunes de servicios o apps. Ejemplo: 'apache: cannot bind to port 80'. 👉 Acción: revisar configuración, permisos, puertos en uso."},
+      4:{severitie:"warning",desc:"⚠️ Advertencia: riesgo potencial. Ejemplo: 'disk space 85% used'. 👉 Acción: planificar mantenimiento, limpiar espacio, monitorear tendencias."},
+      5:{severitie:"notice",desc:"👁️ Aviso: evento relevante pero normal. Ejemplo: 'sshd: connection established'. 👉 Acción: registro para trazabilidad, no requiere respuesta inmediata."},
+      6:{severitie:"info",desc:"🏳️ Información: eventos rutinarios. Ejemplo: 'cron: job completed successfully'. 👉 Acción: archivar para auditoría, no requiere intervención."},
+      7:{severitie:"debug",desc:"🏳️ Debug: mensajes detallados de depuración. Ejemplo: 'appX: entering function foo()'. 👉 Acción: útil en desarrollo o troubleshooting, no en producción."}
+    };
+
+    function calcular(){
+      const pri=parseInt(document.getElementById("codigo").value);
+      if(isNaN(pri)||pri<0||pri>191){alert("Introduce un número válido (0–191)");return;}
+      const facilityNum=Math.floor(pri/8),severityNum=pri%8;
+      const f=facilities[facilityNum],s=severities[severityNum];
+      document.getElementById("facility").textContent=`${facilityNum} - ${f.facility}`;
+      document.getElementById("facilityDesc").innerHTML=f.desc;
+      let icon=[0,1,2,4].includes(severityNum)?'<i class="fa-solid fa-triangle-exclamation alerta"></i>':
+               [3,5].includes(severityNum)?'<i class="fa-solid fa-eye ojo"></i>':
+               '<i class="fa-solid fa-flag bandera"></i>';
+      document.getElementById("severityTitle").innerHTML=`${icon} Severity`;
+      document.getElementById("severity").textContent=`${severityNum} - ${s.severitie}`;
+      document.getElementById("severityDesc").innerHTML=s.desc;
+      document.getElementById("resultado").style.display="block";
+    }
+
+    window.onload=()=>{
+      const facList=document.getElementById("facilitiesList");
+      for(const [c,f] of Object.entries(facilities)){
+        facList.innerHTML+=`<div class="card"><h3><i class="fa-solid fa-server"></i> ${c} - ${f.facility}</h3><p class="desc">${f.desc}</p></div>`;
+      }
+      const sevList=document.getElementById("severitiesList");
+      for(const [c,s] of Object.entries(severities)){
+        sevList.innerHTML+=`<div class="card"><h3>${c} - ${s.severitie}</h3><p class="desc">${s.desc}</p></div>`;
+      }
+    };
+
+    document.addEventListener("click",e=>{
+      if(e.target.classList.contains("tab-btn")){
+        document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+        e.target.classList.add("active");
+        const tab=e.target.dataset.tab;
+        document.querySelectorAll(".tab-content").forEach(c=>c.classList.remove("active"));
+        document.getElementById(tab).classList.add("active");
+      }
+    });
+  </script>
+</body>
+</html>

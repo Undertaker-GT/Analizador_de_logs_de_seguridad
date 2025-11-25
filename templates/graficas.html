@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogWatch AI - Gráficas</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="graficas-container">
+        <header class="graficas-header">
+            <h1>📊 Gráficas de Análisis - LogWatch AI</h1>
+            <div class="os-selector-graficas">
+                <button id="windowsBtnGraficas" class="os-btn-graficas active">
+                    Windows <span id="windowsBadgeGraficas" class="badge"></span>
+                </button>
+                <button id="linuxBtnGraficas" class="os-btn-graficas">
+                    Linux <span id="linuxBadgeGraficas" class="badge"></span>
+                </button>
+            </div>
+            <a href="/" class="btn-volver">
+                <span class="icon">←</span>
+                <span class="text">Volver al Dashboard</span>
+            </a>
+        </header>
+
+        <div class="graficas-stats" id="statsContainer">
+            <!-- Las estadísticas se cargarán dinámicamente -->
+        </div>
+
+        <div class="graficas-content">
+            <div class="grafico-card">
+                <h2>Distribución de Logs por Nivel de Riesgo</h2>
+                <div class="grafico-wrapper">
+                    <canvas id="graficoPastel"></canvas>
+                </div>
+            </div>
+
+            <div class="grafico-card">
+                <h2>Logs por Equipo (Top 20)</h2>
+                <div class="grafico-wrapper">
+                    <canvas id="graficoBarras"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/graficas.js"></script>
+</body>
+</html>
